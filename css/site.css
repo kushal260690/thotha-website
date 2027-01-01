@@ -43,7 +43,7 @@ a:hover { color: var(--color-link-hover); }
 
 .site-header {
   border-bottom: 3px solid transparent;
-  border-image: linear-gradient(90deg, var(--color-crest-red), var(--color-crest-orange), var(--color-crest-yellow)) 1;
+  border-image: linear-gradient(90deg, var(--color-sindoor-red), var(--color-kesari-orange), var(--color-basant-yellow)) 1;
   background: var(--color-bg-elevated);
 }
 
@@ -131,8 +131,8 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   margin: 0 0 var(--space-4);
   padding: 0.45rem 0.8rem;
   border-radius: var(--radius-pill);
-  background: var(--color-champagne);
-  color: var(--color-champagne-ink);
+  background: var(--color-label-bg);
+  color: var(--color-label-ink);
   font-weight: 700;
 }
 
@@ -155,8 +155,8 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
 .asset-label {
   margin: 0;
   border-radius: 0;
-  background: var(--color-champagne);
-  color: var(--color-champagne-ink);
+  background: var(--color-label-bg);
+  color: var(--color-label-ink);
   font-size: var(--text-sm);
   font-weight: 700;
 }
@@ -169,7 +169,7 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   padding: var(--space-6);
   text-align: center;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-champagne) 28%, var(--color-bg-tint)), var(--color-bg-tint));
+    linear-gradient(180deg, var(--color-malai-cream), var(--color-aadoo-peach));
   color: var(--color-ink-muted);
 }
 
@@ -189,9 +189,15 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   margin: 0 0.2rem;
 }
 
-.asset-orb-peach { background: var(--color-bg-tint); border: 1px solid var(--color-line); }
-.asset-orb-champagne { background: var(--color-champagne); }
-.asset-orb-crest { background: var(--color-crest-orange); }
+.asset-orb-peach { background: var(--color-aadoo-peach); }
+.asset-orb-gold { background: var(--color-zari-gold); }
+.asset-orb-kesari { background: var(--color-kesari-orange); }
+
+/* Unused until product images are cleared. Do not render this caption beside any image yet. */
+.concept-caption {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+}
 
 .asset figcaption {
   padding: var(--space-3) var(--space-4) var(--space-4);
@@ -234,7 +240,7 @@ input[type="submit"] {
 
 .btn:hover,
 button:hover,
-input[type="submit"]:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
+input[type="submit"]:hover { background: var(--color-accent-hover); color: var(--color-accent-hover-ink); }
 
 .btn-secondary {
   background: transparent;
@@ -243,8 +249,8 @@ input[type="submit"]:hover { background: var(--color-accent-hover); color: var(-
 }
 
 .btn-secondary:hover {
-  background: var(--color-ink);
-  color: var(--color-bg-elevated);
+  background: var(--color-tulsi-green);
+  color: var(--color-malai-cream);
 }
 
 .actions {

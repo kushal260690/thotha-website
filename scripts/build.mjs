@@ -90,6 +90,7 @@ function layout({ title, description, path, current, body, extraScripts = [], no
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EFD9C8">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${canonical}">
@@ -128,7 +129,6 @@ function layout({ title, description, path, current, body, extraScripts = [], no
     <div class="wrap footer-grid">
       <div>
         <h2>About this waitlist</h2>
-        <p class="age-line">${c.ageLine}</p>
         <p>This page is for registering interest only. Joining the waitlist is free, with no deposit or payment, and is not an order, pre-order or reservation. THOTHA is in development. Product photos, footage and photoreal renders are not published. Any price is provisional and may change. Estimated delivery: mid-2027. This is an estimate, not a guaranteed date. ${APPROVALS} Open conversation is planned to use cloud processing. Nothing on this page limits your rights under Indian law.</p>
         <p>${ph(p.legalName)} | ${ph(p.principalAddress)} | <a href="https://thotha.in">thotha.in</a> | ${ph(p.customerCareEmail)} | <a href="/privacy/">Privacy notice</a> | <a href="/privacy/#grievance">Grievance contact</a></p>
       </div>
@@ -235,7 +235,6 @@ write(
           <p class="eyebrow">Free founding-member waitlist</p>
           <h1>${c.heroTitle}</h1>
           <p class="lede">${c.heroOpening}</p>
-          <p class="age-line">${c.ageLine}</p>
           <p class="status">THOTHA is in development. The final design and features may differ from anything shown here.</p>
           <div class="actions">
             <a class="btn" href="#waitlist">Join the free waitlist</a>
@@ -247,8 +246,8 @@ write(
           <p class="asset-label">Abstract concept art</p>
           <div class="asset-slot" role="img" aria-label="Decorative abstract placeholder. No product image is published.">
             <span class="asset-orb asset-orb-peach" aria-hidden="true"></span>
-            <span class="asset-orb asset-orb-champagne" aria-hidden="true"></span>
-            <span class="asset-orb asset-orb-crest" aria-hidden="true"></span>
+            <span class="asset-orb asset-orb-gold" aria-hidden="true"></span>
+            <span class="asset-orb asset-orb-kesari" aria-hidden="true"></span>
             <strong>Image slot</strong>
             <p>Decorative placeholder only. Product photos, footage and photoreal renders are not published.</p>
           </div>
@@ -289,10 +288,6 @@ write(
         <details open>
           <summary>What is THOTHA?</summary>
           <p>${c.faqWhat}</p>
-        </details>
-        <details>
-          <summary>${c.faqToyQuestion}</summary>
-          <p>${c.faqToyAnswer}</p>
         </details>
         <details>
           <summary>Is THOTHA available to buy?</summary>
@@ -444,7 +439,6 @@ write(
           <p>THOTHA is in development and is not yet available to buy. Do not publish PCB images, electronics, internal mechanisms, photoreal renders, photos, product footage, product illustrations, or the final product exterior. Do not describe unconfirmed design or hardware features. Do not describe THOTHA as certified, in stock, or available to order.</p>
           <h2>Boilerplate</h2>
           <p>${c.pressBoilerplate}</p>
-          <p class="age-line">${c.ageLine}</p>
           <h2>Founder</h2>
           <p>Kushal Chakravarthi, Founder, Sentio Labs. Founder biography: [FOUNDER BIO — owner to supply].</p>
           <h2>Facts that may be used</h2>
@@ -465,8 +459,8 @@ write(
             <p class="asset-label">Abstract concept art</p>
             <div class="asset-slot" role="img" aria-label="Decorative abstract placeholder. No product image is published.">
               <span class="asset-orb asset-orb-peach" aria-hidden="true"></span>
-              <span class="asset-orb asset-orb-champagne" aria-hidden="true"></span>
-              <span class="asset-orb asset-orb-crest" aria-hidden="true"></span>
+              <span class="asset-orb asset-orb-gold" aria-hidden="true"></span>
+              <span class="asset-orb asset-orb-kesari" aria-hidden="true"></span>
               <strong>Image slot</strong>
               <p>Decorative placeholder only. Product photos, footage and photoreal renders are not published.</p>
             </div>
@@ -574,7 +568,7 @@ writeFileSync(
 
 writeFileSync(
   join(ROOT, "assets/favicon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THOTHA"><rect width="64" height="64" rx="14" fill="#2c2a28"/><rect x="8" y="8" width="48" height="6" rx="3" fill="#c4a46a"/><text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#f6f0e6">T</text></svg>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THOTHA"><rect width="64" height="64" rx="14" fill="#C71E1A"/><rect x="8" y="8" width="48" height="6" rx="3" fill="#FFCD6A"/><text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#FFFFFF">T</text></svg>
 `
 );
 

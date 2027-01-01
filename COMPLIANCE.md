@@ -14,14 +14,14 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 | If a price is later approved, show GST treatment in the same line | `priceLine()` in `scripts/build.mjs` |
 | No MRP, locked-in, guaranteed, “just/only ₹X”, fake discounts | Not used |
 | Estimated delivery: mid-2027. This is an estimate, not a guaranteed date. | Home facts, FAQ, terms, press, footer, OG card. No July or other month is published |
-| Label every product asset on or beside the asset | No product photos, footage or photoreal renders are published. Decorative slots are labelled “Abstract concept art” |
+| Label every product asset on or beside the asset | No product photos, footage or photoreal renders are published. Decorative slots are labelled “Abstract concept art”. Unused future caption: “Concept render (AI-generated). Not the final product.” |
 | No unlabelled footage | No product video is published. IP rule: no product footage even with a prototype label |
 | State demos are edited/AI-generated where applicable | No demo video is published |
-| Approvals pending; no ISI/BIS/WPC logos or “certified” claims | Exact approvals line on the home form area, FAQ, terms, press and footer. No approval marks |
-| Companion for adults and families, ages 14+; no child-directed content. | Age line “Not a toy. Designed for ages 14+.” on the landing page, FAQ, footer and terms |
-| Waitlist addressed to adults; no “kids, sign up” | Age gate and FAQ |
+| Approvals pending; no ISI/BIS/WPC logos or “certified” claims | Exact approvals line, including the BIS ISI mark required for toys, on the home form area, FAQ, terms, press and footer. No approval marks |
+| Whole-family positioning, written for parents as the buyers | Public copy says “a robotic AI companion for the whole family”. No age grade. No child-directed calls to action, and no kid-safety, learning or educational claims |
+| Waitlist addressed to adults; no “kids, sign up” | Age gate and FAQ. Signup stays 18+ |
 | No scare copy, stereotypes, or “good parents are already on the list” | Not used |
-| No unconfirmed design or hardware features | Public copy does not describe a screen, radio, app, camera, charging, magnets, lights, crest controls or similar unconfirmed details |
+| Smart home features are planned, never stated as a present capability | Public copy says planned or being designed. No specific smart home features or brand compatibility claims |
 | Open conversation planned to use cloud processing | Home facts, FAQ, privacy, footer |
 | No “100% private”, on-device-only, never records, offline, no camera, hardware mute | Those claims are not made. Camera and compute stay unstated |
 | AI answers may be inaccurate | Home facts and FAQ |

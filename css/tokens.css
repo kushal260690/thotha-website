@@ -1,32 +1,39 @@
-/* THOTHA design tokens — PLACEHOLDER identity.
-   The Brand Lead owns the final palette. Swap values in this file only.
-   Current placeholder: warm cream and soft peach base, sunset crest accents
-   used sparingly, dark charcoal text, and champagne-gold accent.
-   Keep text and control contrast at AA or better after any swap. */
+/* THOTHA brand tokens.
+   Official palette from the Brand Lead. Token names include the brand names.
+   Semantic aliases below point at those brand colours.
+   Keep text and control contrast at AA or better. */
 
 :root {
-  --color-bg: #f6f0e6;
-  --color-bg-elevated: #fffaf5;
-  --color-bg-tint: #f3e0d4;
-  --color-ink: #2c2a28;
-  --color-ink-muted: #4a453f;
-  --color-line: #e2d3c4;
-  --color-crest-red: #8f2d1f;
-  --color-crest-orange: #c45c26;
-  --color-crest-yellow: #e0b15a;
-  --color-champagne: #e4d2a8;
-  --color-champagne-ink: #2c2a28;
-  --color-accent: #2c2a28;
-  --color-accent-hover: #1c1a18;
-  --color-accent-ink: #fffaf5;
-  --color-link: #8f2d1f;
-  --color-link-hover: #6e2218;
-  --color-ok: #2c2a28;
-  --color-ok-bg: #efe4d6;
-  --color-warn: #6a3b12;
-  --color-warn-bg: #f8ead8;
-  --color-focus: #8f2d1f;
-  --color-danger: #8f2d1f;
+  --color-malai-cream: #EFD9C8;
+  --color-aadoo-peach: #FBA06F;
+  --color-sindoor-red: #C71E1A;
+  --color-kesari-orange: #F5781A;
+  --color-basant-yellow: #FFCD6A;
+  --color-zari-gold: #C3A178;
+  --color-tulsi-green: #0F1B11;
+  --color-kajal-grey: #3F352D;
+  --color-white: #FFFFFF;
+
+  --color-bg: var(--color-malai-cream);
+  --color-bg-elevated: var(--color-malai-cream);
+  --color-bg-tint: var(--color-aadoo-peach);
+  --color-ink: var(--color-kajal-grey);
+  --color-ink-muted: var(--color-kajal-grey);
+  --color-line: var(--color-kajal-grey);
+  --color-accent: var(--color-sindoor-red);
+  --color-accent-hover: var(--color-tulsi-green);
+  --color-accent-ink: var(--color-white);
+  --color-accent-hover-ink: var(--color-malai-cream);
+  --color-link: var(--color-tulsi-green);
+  --color-link-hover: var(--color-kajal-grey);
+  --color-label-bg: var(--color-basant-yellow);
+  --color-label-ink: var(--color-kajal-grey);
+  --color-ok: var(--color-tulsi-green);
+  --color-ok-bg: var(--color-basant-yellow);
+  --color-warn: var(--color-kajal-grey);
+  --color-warn-bg: var(--color-basant-yellow);
+  --color-focus: var(--color-sindoor-red);
+  --color-danger: var(--color-kajal-grey);
 
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
   --font-body: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, sans-serif;
@@ -51,7 +58,7 @@
   --radius-md: 14px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 10px 30px rgba(44, 42, 40, 0.08);
+  --shadow-soft: 0 10px 30px rgba(15, 27, 17, 0.08);
   --max-width: 68rem;
   --content-width: 42rem;
   --tap: 44px;
@@ -59,28 +66,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #1c1a18;
-    --color-bg-elevated: #262320;
-    --color-bg-tint: #322820;
-    --color-ink: #f6f0e6;
-    --color-ink-muted: #d8cfc4;
-    --color-line: #4a4038;
-    --color-crest-red: #f0a090;
-    --color-crest-orange: #e8a06a;
-    --color-crest-yellow: #e0b15a;
-    --color-champagne: #e4d2a8;
-    --color-champagne-ink: #1c1a18;
-    --color-accent: #e4d2a8;
-    --color-accent-hover: #f0e2c0;
-    --color-accent-ink: #1c1a18;
-    --color-link: #e4d2a8;
-    --color-link-hover: #f0a090;
-    --color-ok: #f6f0e6;
-    --color-ok-bg: #322820;
-    --color-warn: #f0c089;
-    --color-warn-bg: #3a2a18;
-    --color-focus: #e4d2a8;
-    --color-danger: #f0a090;
+    --color-bg: var(--color-tulsi-green);
+    --color-bg-elevated: var(--color-tulsi-green);
+    --color-bg-tint: var(--color-kajal-grey);
+    --color-ink: var(--color-malai-cream);
+    --color-ink-muted: var(--color-malai-cream);
+    --color-line: var(--color-zari-gold);
+    --color-accent: var(--color-sindoor-red);
+    --color-accent-hover: var(--color-basant-yellow);
+    --color-accent-ink: var(--color-white);
+    --color-accent-hover-ink: var(--color-kajal-grey);
+    --color-link: var(--color-basant-yellow);
+    --color-link-hover: var(--color-aadoo-peach);
+    --color-label-bg: var(--color-basant-yellow);
+    --color-label-ink: var(--color-kajal-grey);
+    --color-ok: var(--color-tulsi-green);
+    --color-ok-bg: var(--color-basant-yellow);
+    --color-warn: var(--color-kajal-grey);
+    --color-warn-bg: var(--color-basant-yellow);
+    --color-focus: var(--color-basant-yellow);
+    --color-danger: var(--color-kajal-grey);
     --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
   }
 }
