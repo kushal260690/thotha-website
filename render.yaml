@@ -1,5 +1,5 @@
 # Waitlist API only. GitHub Pages continues to serve thotha.in.
-# Do not apply this Blueprint until the owner is ready to create the Render service.
+# The owner will create this service from the Blueprint. Do not deploy from this agent.
 services:
   - type: web
     name: thotha-waitlist-api
@@ -24,11 +24,11 @@ services:
       - key: PUBLIC_SITE_ORIGIN
         value: https://thotha.in
       - key: WAITLIST_ALLOWED_ORIGINS
-        sync: false
+        value: https://thotha.in,https://www.thotha.in
       - key: WAITLIST_ADMIN_TOKEN
-        sync: false
+        generateValue: true
       - key: WAITLIST_IP_SALT
-        sync: false
+        generateValue: true
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT

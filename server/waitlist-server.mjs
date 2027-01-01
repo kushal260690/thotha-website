@@ -159,8 +159,12 @@ function requestIpHash(req) {
   return hash(clientIp(req) + (process.env.WAITLIST_IP_SALT || "thotha-waitlist"));
 }
 
+function envValue(name) {
+  return String(process.env[name] || "").trim();
+}
+
 function smtpEnabled() {
-  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  return Boolean(envValue("SMTP_HOST") && envValue("SMTP_USER") && envValue("SMTP_PASS"));
 }
 
 function deleteOutboxFor(email) {
@@ -258,7 +262,7 @@ async function handleWaitlist(req, res) {
   const age18 = data.age18 === true || data.age18 === "true" || data.age18 === "yes" || data.age_18 === "yes" || data.age === "yes";
   if (!age18) {
     send(res, 400, {
-      error: "Only adults can join this waitlist. We haven't added you to the waitlist.",
+      error: "Only people aged 18 or over can join this waitlist. We haven't added you to the waitlist.",
       saved: false
     }, corsHeaders(req));
     return;

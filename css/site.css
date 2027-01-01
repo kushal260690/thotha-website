@@ -125,6 +125,16 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
 .status,
 .callout { background: var(--color-bg-tint); }
 
+.age-line {
+  display: inline-block;
+  margin: 0 0 var(--space-4);
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+  font-weight: 700;
+}
+
 .draft-banner {
   background: var(--color-warn-bg);
   color: var(--color-warn);

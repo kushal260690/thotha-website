@@ -1,32 +1,28 @@
 # Waitlist API hosting
 
-GitHub Pages stays on `thotha.in` for the static pages. The owner chose Render in Singapore for the waitlist API: a paid `0.5c-512mb` web service, or Render's current equivalent, plus a 1 GB persistent disk, running the existing Node/SQLite server. Nothing in this note has been deployed.
+GitHub Pages stays on `thotha.in` for the static pages. The owner chose Render in Singapore for the waitlist API: a paid `0.5c-512mb` web service, or Render's current equivalent, plus a 1 GB persistent disk, running the existing Node/SQLite server. The owner has approved creating the Render service from this branch. This agent does not deploy it.
 
 Public nameservers for `thotha.in` are GoDaddy (`ns27.domaincontrol.com`, `ns28.domaincontrol.com`). Zoho runs mail. Any new record must leave the existing A, `www` CNAME, MX, SPF, DKIM and DMARC records untouched. Do not move nameservers.
 
 ## Owner setup
 
-Do these steps only when you are ready to create the API service. This repository does not deploy it.
-
 1. In the Render Dashboard, choose **New > Blueprint**.
 2. Connect `kushal260690/thotha-website` and select the branch that contains `render.yaml`.
 3. Confirm the Blueprint creates `thotha-waitlist-api` in **Singapore**, plan **0.5c-512mb**, with a **1 GB** disk mounted at `/var/data`.
-4. When Render asks for the `sync: false` values, enter:
-   - `WAITLIST_ALLOWED_ORIGINS` = `https://thotha.in,https://www.thotha.in`
-   - `WAITLIST_ADMIN_TOKEN` = a long random secret
-   - `WAITLIST_IP_SALT` = a second long random secret
-   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` = Zoho SMTP values, or leave the SMTP fields empty until mail is ready
-5. Apply the Blueprint. Wait until the service is live.
-6. Copy the service URL from the Render Dashboard. It looks like `https://<service-name>.onrender.com`. Do not guess this hostname.
-7. Verify:
+4. `WAITLIST_ALLOWED_ORIGINS` is already set to `https://thotha.in,https://www.thotha.in`.
+5. Render generates `WAITLIST_ADMIN_TOKEN` and `WAITLIST_IP_SALT`. Do not type or paste those values. After the service exists, open the service **Environment** page and copy `WAITLIST_ADMIN_TOKEN` only when you export the waitlist.
+6. SMTP fields stay unset until Zoho mail is ready. Leave `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM` empty if Render prompts for them. The server starts without SMTP, and confirmation emails are written to the outbox on the persistent disk.
+7. Apply the Blueprint. Wait until the service is live.
+8. Copy the service URL from the Render Dashboard. It looks like `https://<service-name>.onrender.com`. Do not guess this hostname.
+9. Verify:
    - `GET https://<service-name>.onrender.com/api/health` returns `{"ok":true}`
    - a signup from `https://thotha.in` succeeds after `js/config.js` `apiBase` is set
    - an under-18 attempt is rejected and not stored
    - unsubscribe deletes the entry
-8. Set `apiBase` in `js/config.js` to either:
-   - `https://<service-name>.onrender.com`, or
-   - `https://api.thotha.in` after the custom domain works
-9. Rebuild or commit the config change so GitHub Pages serves the new `apiBase`. GitHub Pages itself is unchanged.
+10. Set `apiBase` in `js/config.js` to either:
+    - `https://<service-name>.onrender.com`, or
+    - `https://api.thotha.in` after the custom domain works
+11. Rebuild or commit the config change so GitHub Pages serves the new `apiBase`. GitHub Pages itself is unchanged.
 
 ## DNS at GoDaddy
 

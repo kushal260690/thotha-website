@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
 const site = JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8"));
 const p = site.placeholders;
+const c = site.copy;
 const origin = site.canonicalOrigin;
 
 const ZOHO_SHARE_SENTENCE =
@@ -95,6 +96,7 @@ function layout({ title, description, path, current, body, extraScripts = [], no
     <div class="wrap footer-grid">
       <div>
         <h2>About this waitlist</h2>
+        <p class="age-line">${c.ageLine}</p>
         <p>This page is for registering interest only. Joining the waitlist is free, with no deposit or payment, and is not an order, pre-order or reservation. THOTHA is in development. Product photos, footage and photoreal renders are not published. Any price is provisional and may change. Estimated delivery: mid-2027. This is an estimate, not a guaranteed date. THOTHA has not yet received WPC radio approval, BIS CRS registration, the BIS ISI mark required for toys, or CPCB e-waste EPR registration. We will offer it for sale and ship it only after obtaining all required approvals. Open conversation is planned to use cloud processing. Nothing on this page limits your rights under Indian law.</p>
         <p>${ph(p.legalName)} | ${ph(p.principalAddress)} | <a href="https://thotha.in">thotha.in</a> | ${ph(p.customerCareEmail)} | <a href="/privacy/">Privacy notice</a> | <a href="/privacy/#grievance">Grievance contact</a></p>
       </div>
@@ -134,7 +136,7 @@ const privacyNotice = `
           <p><strong>Your choices:</strong> You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then delete your waitlist entry. We keep only a hashed record of the email address so the unsubscribe can be honoured. Through the <a href="/privacy/">privacy notice</a> or the same email, you can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint. Privacy and grievance contact: ${ph(p.grievanceName)}, ${ph(p.grievanceEmail)}.</p>
           <p><strong>Complaints:</strong> Please contact our grievance contact first. If you are not satisfied with our response, you can complain to the Data Protection Board of India through ${ph(p.dpbComplaintLink)}.</p>
           <p><strong>More information and languages:</strong> Read our <a href="/privacy/">full privacy notice</a>. This notice and the consent options are available in English. Hindi and other Eighth Schedule languages can be added later; until then, email ${ph(p.grievanceEmail)} to request another listed language.</p>
-          <p>Please don't enter your child's name, email address or other details.</p>
+          <p>Please don't enter anyone else's name, email address or other details.</p>
         </div>`;
 
 const waitlistForm = `
@@ -149,12 +151,10 @@ const waitlistForm = `
           </div>
           <form class="form-card" id="waitlist-form" action="/api/waitlist" method="post" novalidate>
             <fieldset class="field">
-              <legend>Are you 18 or older?</legend>
-              <label class="choice"><input type="radio" name="age" id="age-yes" value="yes"> Yes, I am 18 or older</label>
-              <label class="choice"><input type="radio" name="age" id="age-no" value="no"> No, I am under 18</label>
-              <p class="hint">Only adults can join this waitlist. If you are under 18, please don't enter any personal details. Ask a parent or guardian to sign up using their own details.</p>
+              <legend>${c.ageConfirm}</legend>
+              <label class="choice"><input type="checkbox" name="age" id="age-confirm" value="yes"> ${c.ageConfirm}</label>
+              <p class="hint">${c.ageHint}</p>
             </fieldset>
-            <div id="under-18-message" class="msg ok" hidden>Thanks. Please ask a parent or guardian to join using their own email address. We haven't added you to the waitlist.</div>
             <div id="adult-fields" hidden>
               <div class="hp" aria-hidden="true">
                 <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
@@ -182,7 +182,7 @@ const waitlistForm = `
             <p id="form-status" class="msg" hidden role="status" aria-live="polite"></p>
             <noscript>
               <style>#adult-fields { display: block !important; }</style>
-              <p class="note">JavaScript is off. After confirming you are 18 or older, fill in the fields below. If you are under 18, do not enter any personal details.</p>
+              <p class="note">JavaScript is off. Confirm that you are 18 or older, then fill in the fields below.</p>
             </noscript>
           </form>
         </div>
@@ -192,7 +192,7 @@ write(
   "index.html",
   layout({
     title: "THOTHA — free founding-member waitlist",
-    description: "THOTHA is a screenless robotic scarlet macaw that Sentio Labs is developing for families. Join the free waitlist. Not available to buy. No payment or reservation.",
+    description: c.metaDescription,
     path: "/",
     current: "/",
     extraScripts: ["/js/waitlist.js"],
@@ -201,8 +201,9 @@ write(
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Free founding-member waitlist</p>
-          <h1>Meet THOTHA, a screenless robotic scarlet macaw.</h1>
-          <p class="lede">THOTHA is a screenless robotic AI voice companion that Sentio Labs is developing for families. Join our free founding-member waitlist for updates. THOTHA is not yet available to buy.</p>
+          <h1>${c.heroTitle}</h1>
+          <p class="lede">${c.heroOpening}</p>
+          <p class="age-line">${c.ageLine}</p>
           <p class="status">THOTHA is in development. The final design and features may differ from anything shown here.</p>
           <div class="actions">
             <a class="btn" href="#waitlist">Join the free waitlist</a>
@@ -232,7 +233,7 @@ write(
         </article>
         <article class="fact">
           <h2>What we can say today</h2>
-          <p>THOTHA is planned as a screenless AI voice companion that connects over Wi-Fi and Bluetooth and works with a companion app. It is being designed for families, including children.</p>
+          <p>${c.whatWeCanSay}</p>
           <p>Open conversation is planned to use cloud processing, so data from those conversations will be sent to cloud services. We will publish details of what data THOTHA collects, where it is processed and how families can control it before sales begin. AI responses may sometimes be inaccurate.</p>
         </article>
       </div>
@@ -255,7 +256,11 @@ write(
         <p>THOTHA is in development. These answers describe the free waitlist and what is known today.</p>
         <details open>
           <summary>What is THOTHA?</summary>
-          <p>THOTHA is a screenless robotic scarlet macaw. It is planned as a screenless AI voice companion that Sentio Labs is developing for families, including multi-generational Indian homes. It is being designed for families, including children.</p>
+          <p>${c.faqWhat}</p>
+        </details>
+        <details>
+          <summary>${c.faqToyQuestion}</summary>
+          <p>${c.faqToyAnswer}</p>
         </details>
         <details>
           <summary>Is THOTHA available to buy?</summary>
@@ -295,7 +300,7 @@ write(
         </details>
         <details>
           <summary>Who can join the waitlist?</summary>
-          <p>Signups are for adults aged 18 or over. If you are under 18, a parent or lawful guardian should sign up using the adult's own details.</p>
+          <p>${c.faqSignup}</p>
         </details>
         <details>
           <summary>How do I leave the waitlist?</summary>
@@ -318,7 +323,7 @@ write(
       <div class="wrap prose">
         <p class="draft-banner"><strong>DRAFT.</strong> This privacy notice still needs final text, the legal entity details, grievance officer contacts, vendor list, storage location and retention period. The owner fills these in before launch. Do not treat this draft as the published notice.</p>
         <h1>Waitlist privacy notice</h1>
-        <p>This notice covers the free THOTHA waitlist on thotha.in. Joining the waitlist collects no voice data and does not cover future use of THOTHA, a companion app, or a child's voice data.</p>
+        <p>This notice covers the free THOTHA waitlist on thotha.in. Joining the waitlist collects no voice data and does not cover future use of THOTHA or a companion app.</p>
         <h2>Who we are</h2>
         <p>${ph(p.legalName)}, ${ph(p.principalAddress)}, collects and retains waitlist information.</p>
         <h2>What we collect</h2>
@@ -329,7 +334,7 @@ write(
           <li>A record of consent: date, time, notice version, and whether you opted in to other marketing</li>
           <li>Basic technical information such as IP address and access logs, used to run and secure the site</li>
         </ul>
-        <p>We do not ask for a phone number, postal address, city, children's names or children's ages.</p>
+        <p>We do not ask for a phone number, postal address, city, or anyone else's name or age.</p>
         <h2>Why we collect it</h2>
         <p>To add you to the free THOTHA waitlist and email you about THOTHA's development, price, approvals, delivery estimates and availability. We send other marketing only if you separately opt in.</p>
         <h2>Who we share it with</h2>
@@ -346,8 +351,8 @@ write(
         <p>You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then delete your waitlist entry. We keep only a hashed record of the email address so the unsubscribe can be honoured. You can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint.</p>
         <h2>Cookies and analytics</h2>
         <p>This site does not use advertising pixels or retargeting. No analytics scripts load on these pages. If privacy-respecting analytics are added later, they will be disclosed here and will load only after consent.</p>
-        <h2>Children</h2>
-        <p>The waitlist is for adults. We do not knowingly keep a waitlist entry from someone under 18. Please don't enter a child's name, email address or other details. If we learn that a minor signed up, we will delete that entry and its copies at email providers.</p>
+        <h2>Age</h2>
+        <p>The waitlist signup is for people aged 18 or over. We do not knowingly keep a waitlist entry from someone under 18. Please don't enter anyone else's name, email address or other details. If we learn that an under-18 entry was saved, we will delete that entry and its copies at email providers.</p>
         <h2>Product privacy</h2>
         <p>Open conversation with THOTHA is planned to use cloud processing, so data from those conversations will be sent to cloud services. That product processing is separate from this waitlist notice. We will publish details of what data THOTHA collects, where it is processed and how families can control it before sales begin.</p>
         <h2 id="grievance">Questions and complaints</h2>
@@ -378,7 +383,9 @@ write(
         <h2>What joining means</h2>
         <p>Joining is free. There is no deposit, no payment and no obligation to buy. Joining registers interest and brings email updates. It does not reserve or guarantee a unit, a price, a discount or a delivery date.</p>
         <h2>Who can join</h2>
-        <p>The waitlist is for adults aged 18 or over. If you are under 18, a parent or lawful guardian should sign up using the adult's own details.</p>
+        <p>${c.faqSignup}</p>
+        <h2>Product suitability</h2>
+        <p>${c.termsSuitability}</p>
         <h2>Product status</h2>
         <p>THOTHA is in development and is not yet available to buy. Product photos, footage and photoreal renders are not published. ${priceLine()} ${DELIVERY}</p>
         <h2>Approvals</h2>
@@ -398,7 +405,7 @@ write(
   "press/index.html",
   layout({
     title: "Press kit — THOTHA",
-    description: "Press boilerplate and placeholder assets for THOTHA, a screenless robotic scarlet macaw in development by Sentio Labs.",
+    description: "Press boilerplate and placeholder assets for THOTHA, a companion and smart home device for adults and families, ages 14+.",
     path: "/press/",
     current: "/press/",
     body: `
@@ -408,7 +415,8 @@ write(
           <h1>Press kit</h1>
           <p>THOTHA is in development and is not yet available to buy. Do not publish PCB images, electronics, internal mechanisms, photoreal renders, photos, product footage, or the final macaw exterior. Do not describe THOTHA as certified, in stock, or available to order.</p>
           <h2>Boilerplate</h2>
-          <p>THOTHA is a screenless robotic scarlet macaw by Sentio Labs, designed for multi-generational Indian homes. It is planned as a screenless AI voice companion. Sentio Labs is opening a free founding-member waitlist. The planned first production run is 1,000 units. THOTHA is not yet available to buy.</p>
+          <p>${c.pressBoilerplate}</p>
+          <p class="age-line">${c.ageLine}</p>
           <h2>Founder</h2>
           <p>Kushal Chakravarthi, Founder, Sentio Labs. Founder biography: [FOUNDER BIO — owner to supply].</p>
           <h2>Facts that may be used</h2>
