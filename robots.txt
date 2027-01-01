@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thanks/
+Disallow: /unsubscribe/
+Sitemap: https://thotha.in/sitemap.xml

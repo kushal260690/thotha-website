@@ -1,0 +1,42 @@
+{
+  "noticeVersion": "2027-01-waitlist-draft-1",
+  "canonicalOrigin": "https://thotha.in",
+  "smtpEnabled": false,
+  "waitlistFormAction": "/api/waitlist",
+  "copy": {
+    "approvalsLine": "Approvals pending: THOTHA has not yet received the BIS ISI mark required for toys, WPC radio approval, or the BIS registrations required for its charger and battery, and CPCB e-waste registration is pending. We will offer THOTHA for sale and ship it only after obtaining all approvals and registrations required in India.",
+    "productSummary": "THOTHA is a robotic AI companion for the whole family, being designed with planned smart home features.",
+    "heroTitle": "Meet THOTHA, a robotic cockatoo.",
+    "heroOpening": "THOTHA is a robotic AI companion for the whole family, being designed with planned smart home features for Indian homes. Join our free founding-member waitlist for updates. THOTHA is not yet available to buy.",
+    "metaDescription": "THOTHA is a robotic AI companion for the whole family, being designed with planned smart home features. Join the free waitlist. Not available to buy.",
+    "whatWeCanSay": "THOTHA is planned as a robotic AI companion for the whole family, with planned smart home features. Design details will be published when they are confirmed.",
+    "faqWhat": "THOTHA is a robotic cockatoo. It is planned as a robotic AI companion for the whole family, with planned smart home features, for Indian homes.",
+    "faqSignup": "The waitlist signup is for people aged 18 or over. Confirm that you are 18 or older before entering any details.",
+    "ageConfirm": "I confirm I am 18 or older",
+    "ageHint": "Only people aged 18 or over can join this waitlist. Please do not enter any personal details unless you can confirm this.",
+    "ageRequired": "Please confirm that you are 18 or older before continuing.",
+    "pressDescription": "Press boilerplate and placeholder assets for THOTHA, a robotic AI companion for the whole family.",
+    "pressBoilerplate": "THOTHA is a robotic cockatoo by Sentio Labs. It is a robotic AI companion for the whole family, being designed with planned smart home features for Indian homes. Sentio Labs is opening a free founding-member waitlist. The planned first production run is 1,000 units. THOTHA is not yet available to buy.",
+    "termsSuitability": "THOTHA is a robotic AI companion for the whole family, being designed with planned smart home features. The waitlist signup is for people aged 18 or over.",
+    "complaintsEscalation": "From 13 May 2027, if you are not satisfied with our response, you can complain to the Data Protection Board of India through",
+    "futureImageCaption": "Concept render (AI-generated). Not the final product."
+  },
+  "placeholders": {
+    "legalName": "[LEGAL NAME OF SENTIO LABS]",
+    "principalAddress": "[PRINCIPAL ADDRESS]",
+    "grievanceName": "[GRIEVANCE CONTACT NAME]",
+    "grievanceDesignation": "[DESIGNATION]",
+    "grievanceEmail": "[GRIEVANCE CONTACT EMAIL]",
+    "grievancePhone": "[GRIEVANCE CONTACT PHONE]",
+    "customerCareEmail": "[CUSTOMER CARE EMAIL]",
+    "customerCarePhone": "[CUSTOMER CARE PHONE]",
+    "pressEmail": "[PRESS CONTACT EMAIL]",
+    "price": null,
+    "priceGstInclusive": true,
+    "shippingStatement": "[SHIPPING AND SUBSCRIPTION CHARGE STATEMENT]",
+    "retention": "[RETENTION END DATE OR EVENT]",
+    "serviceProviders": "[SERVICE PROVIDERS OR LINK TO LIST]",
+    "zohoLocation": "United States (to be confirmed)",
+    "dpbComplaintLink": "[DATA PROTECTION BOARD COMPLAINT LINK]"
+  }
+}

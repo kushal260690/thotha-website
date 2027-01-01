@@ -1,0 +1,41 @@
+# Waitlist API only. GitHub Pages continues to serve thotha.in.
+# The owner will create this service from the Blueprint. Do not deploy from this agent.
+services:
+  - type: web
+    name: thotha-waitlist-api
+    runtime: node
+    plan: 0.5c-512mb
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    disk:
+      name: waitlist-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: WAITLIST_DATA_DIR
+        value: /var/data
+      - key: PUBLIC_SITE_ORIGIN
+        value: https://thotha.in
+      - key: WAITLIST_ALLOWED_ORIGINS
+        value: https://thotha.in,https://www.thotha.in
+      - key: WAITLIST_ADMIN_TOKEN
+        generateValue: true
+      - key: WAITLIST_IP_SALT
+        generateValue: true
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
