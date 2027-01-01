@@ -54,6 +54,7 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 - Customer care email and phone
 - Press contact
 - Price decision (leave blank to keep “to be announced”)
+- Confirm the Render Singapore and Zoho processor wording, including Zoho location `United States (to be confirmed)`
 - Service providers, storage location, retention
 - Data Protection Board complaint link
 - Zoho SMTP credentials if confirmation email should leave the outbox

@@ -81,6 +81,8 @@
 
     fetch(api("/api/waitlist"), {
       method: "POST",
+      mode: "cors",
+      credentials: "omit",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload)
     })

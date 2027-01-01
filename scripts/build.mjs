@@ -7,6 +7,16 @@ const site = JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8"));
 const p = site.placeholders;
 const origin = site.canonicalOrigin;
 
+const ZOHO_SHARE_SENTENCE =
+  "Confirmation and update emails are sent using Zoho Corporation's email service; Zoho processes your email address for this purpose.";
+
+function shareWithText() {
+  const zoho = site.smtpEnabled
+    ? ` ${ZOHO_SHARE_SENTENCE}`
+    : ` <!-- Zoho SMTP is not enabled. Show this sentence only after SMTP is turned on: ${ZOHO_SHARE_SENTENCE} -->`;
+  return `Our waitlist is hosted by Render Services, Inc. on servers in Singapore, so your information is stored and processed outside India.${zoho} Our website pages are served by GitHub Pages, which does not receive your signup details. These providers act on our instructions and may not use your information for their own purposes. We do not sell your information.`;
+}
+
 function ph(value) {
   return `<span class="placeholder">${value}</span>`;
 }
@@ -119,9 +129,9 @@ const privacyNotice = `
           <p><strong>Who we are:</strong> ${ph(p.legalName)}, ${ph(p.principalAddress)}, collects and retains your waitlist information.</p>
           <p><strong>What we collect:</strong> Your email address, your first name if you choose to give it, your confirmation that you are 18 or older, and a record of your consent (date, time and notice version). Our website and hosting services also process basic technical information, such as IP address and access logs, to run and secure the site.</p>
           <p><strong>Why we collect it:</strong> To add you to the free THOTHA waitlist and email you about THOTHA's development, price, approvals, delivery estimates and availability. We will send other marketing only if you separately opt in.</p>
-          <p><strong>Who we share it with:</strong> Service providers that host our website, store the waitlist and send our emails on our behalf: ${ph(p.serviceProviders)}. ${ph(p.storageLocation)} We may also disclose it when required by law. We do not sell your information.</p>
+          <p><strong>Who we share it with:</strong> ${shareWithText()}</p>
           <p><strong>How long we keep it:</strong> Until you withdraw, or until ${ph(p.retention)}, whichever comes first, unless we must keep some information by law.</p>
-          <p><strong>Your choices:</strong> You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then stop using your information for the waitlist and delete it, subject to legal retention. Through the <a href="/privacy/">privacy notice</a> or the same email, you can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint. Privacy and grievance contact: ${ph(p.grievanceName)}, ${ph(p.grievanceEmail)}.</p>
+          <p><strong>Your choices:</strong> You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then delete your waitlist entry. We keep only a hashed record of the email address so the unsubscribe can be honoured. Through the <a href="/privacy/">privacy notice</a> or the same email, you can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint. Privacy and grievance contact: ${ph(p.grievanceName)}, ${ph(p.grievanceEmail)}.</p>
           <p><strong>Complaints:</strong> Please contact our grievance contact first. If you are not satisfied with our response, you can complain to the Data Protection Board of India through ${ph(p.dpbComplaintLink)}.</p>
           <p><strong>More information and languages:</strong> Read our <a href="/privacy/">full privacy notice</a>. This notice and the consent options are available in English. Hindi and other Eighth Schedule languages can be added later; until then, email ${ph(p.grievanceEmail)} to request another listed language.</p>
           <p>Please don't enter your child's name, email address or other details.</p>
@@ -323,11 +333,17 @@ write(
         <h2>Why we collect it</h2>
         <p>To add you to the free THOTHA waitlist and email you about THOTHA's development, price, approvals, delivery estimates and availability. We send other marketing only if you separately opt in.</p>
         <h2>Who we share it with</h2>
-        <p>Service providers that host our website, store the waitlist and send our emails on our behalf: ${ph(p.serviceProviders)}. ${ph(p.storageLocation)} We may also disclose information when required by law. We do not sell your information.</p>
+        <p>${shareWithText()}</p>
+        <h2>Processors</h2>
+        <ul>
+          <li><strong>Render Services, Inc.</strong> — Singapore. Hosts the waitlist API and stores signup data.</li>
+          <li><strong>Zoho Corporation</strong> — ${ph(p.zohoLocation)}. Sends confirmation and update emails when SMTP is enabled. The domain MX records point to mx.zoho.com, which suggests Zoho's US data centre rather than zoho.in. Compliance must confirm the location before launch.</li>
+          <li><strong>GitHub Pages</strong> — serves the website pages and does not receive signup details.</li>
+        </ul>
         <h2>How long we keep it</h2>
         <p>Until you withdraw, or until ${ph(p.retention)}, whichever comes first, unless we must keep some information by law. A suggested period is 90 days after the founding batch is delivered; that period is not confirmed.</p>
         <h2>Your choices and rights</h2>
-        <p>You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then stop using your information for the waitlist and delete it, subject to legal retention. You can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint.</p>
+        <p>You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then delete your waitlist entry. We keep only a hashed record of the email address so the unsubscribe can be honoured. You can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint.</p>
         <h2>Cookies and analytics</h2>
         <p>This site does not use advertising pixels or retargeting. No analytics scripts load on these pages. If privacy-respecting analytics are added later, they will be disclosed here and will load only after consent.</p>
         <h2>Children</h2>
@@ -370,7 +386,7 @@ write(
         <h2>Founding batch</h2>
         <p>We plan to make 1,000 units in the first batch. That is a production plan, not a limit on waitlist signups. Founding-list members will receive updates and be told when THOTHA becomes available. No other founding perks are published.</p>
         <h2>Leaving the waitlist</h2>
-        <p>You can withdraw at any time using the <a href="/unsubscribe/">unsubscribe page</a> or by emailing ${ph(p.grievanceEmail)}.</p>
+        <p>You can withdraw at any time using the <a href="/unsubscribe/">unsubscribe page</a> or by emailing ${ph(p.grievanceEmail)}. Unsubscribing deletes your waitlist entry. We keep only a hashed record of the email address so the unsubscribe can be honoured. We do not keep your name or email address in readable form after you leave.</p>
         <h2>Your rights</h2>
         <p>Nothing on this page limits your rights under Indian law.</p>
       </div>
@@ -472,7 +488,7 @@ write(
           <button type="submit">Unsubscribe</button>
         </form>
         <p id="unsubscribe-status" class="msg" hidden role="status" aria-live="polite"></p>
-        <p>You can also email ${ph(p.grievanceEmail)} to withdraw consent or ask us to delete your information.</p>
+        <p>Unsubscribing deletes your waitlist entry. We keep only a hashed record of the email address. You can also email ${ph(p.grievanceEmail)} to withdraw consent or ask us to delete your information.</p>
       </div>
     </section>`
   })

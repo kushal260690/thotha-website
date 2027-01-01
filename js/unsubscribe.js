@@ -33,6 +33,8 @@
 
     fetch(api("/api/unsubscribe"), {
       method: "POST",
+      mode: "cors",
+      credentials: "omit",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ token: value })
     })

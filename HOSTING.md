@@ -1,52 +1,98 @@
 # Waitlist API hosting
 
-GitHub Pages stays on `thotha.in` for the static pages. The signup, unsubscribe and export API needs a separate host with persistent storage. Nothing in this note has been deployed.
+GitHub Pages stays on `thotha.in` for the static pages. The owner chose Render in Singapore for the waitlist API: a paid `0.5c-512mb` web service, or Render's current equivalent, plus a 1 GB persistent disk, running the existing Node/SQLite server. Nothing in this note has been deployed.
 
 Public nameservers for `thotha.in` are GoDaddy (`ns27.domaincontrol.com`, `ns28.domaincontrol.com`). Zoho runs mail. Any new record must leave the existing A, `www` CNAME, MX, SPF, DKIM and DMARC records untouched. Do not move nameservers.
 
-Recommended host: **Supabase Pro, project region South Asia (Mumbai) `ap-south-1`, with an Edge Function for the waitlist API.**
+## Owner setup
 
-## Comparison
+Do these steps only when you are ready to create the API service. This repository does not deploy it.
 
-### 1. Grok Build published app
+1. In the Render Dashboard, choose **New > Blueprint**.
+2. Connect `kushal260690/thotha-website` and select the branch that contains `render.yaml`.
+3. Confirm the Blueprint creates `thotha-waitlist-api` in **Singapore**, plan **0.5c-512mb**, with a **1 GB** disk mounted at `/var/data`.
+4. When Render asks for the `sync: false` values, enter:
+   - `WAITLIST_ALLOWED_ORIGINS` = `https://thotha.in,https://www.thotha.in`
+   - `WAITLIST_ADMIN_TOKEN` = a long random secret
+   - `WAITLIST_IP_SALT` = a second long random secret
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` = Zoho SMTP values, or leave the SMTP fields empty until mail is ready
+5. Apply the Blueprint. Wait until the service is live.
+6. Copy the service URL from the Render Dashboard. It looks like `https://<service-name>.onrender.com`. Do not guess this hostname.
+7. Verify:
+   - `GET https://<service-name>.onrender.com/api/health` returns `{"ok":true}`
+   - a signup from `https://thotha.in` succeeds after `js/config.js` `apiBase` is set
+   - an under-18 attempt is rejected and not stored
+   - unsubscribe deletes the entry
+8. Set `apiBase` in `js/config.js` to either:
+   - `https://<service-name>.onrender.com`, or
+   - `https://api.thotha.in` after the custom domain works
+9. Rebuild or commit the config change so GitHub Pages serves the new `apiBase`. GitHub Pages itself is unchanged.
 
-- Persistent server and storage: official Apps docs say Grok Build hosts the app and provisions a Postgres database when the app needs one. Whether a published app keeps a long-running Node process and a local SQLite file is not documented. Treat Postgres as the documented store.
-- URL: you pick the app URL at publish time and can change it later. Official Grok news says published apps get an address on `grok.me`.
-- Custom domain: official Grok news says you can point a domain you own at the app. The live custom-domain tool on this run reported that this repository has no live app yet, and a custom domain can be added only after publish. The exact DNS records are therefore unknown until an app is published. Do not invent them.
-- Monthly cost at about 10,000 signups: unknown. No published Apps price list was found.
-- Data location: unknown. No India region is documented.
-- Reliability: hosting is offered "as is" and "as available". Private and team apps sit behind Grok Build sign-in, so a public waitlist would need public visibility.
-- Setup: publish from a Cloud Agent, choose a URL, add secrets. This run cannot publish apps.
-- Export: unknown until the provisioned database and dashboard export path are confirmed.
-- DNS: unknown until publish. After publish, add only the records the custom-domain tool returns for `api.thotha.in`.
+## DNS at GoDaddy
 
-### 2. Supabase Edge Function + Postgres in Mumbai (recommended)
+Do this only after the Render service exists and you have copied its `onrender.com` hostname.
 
-- Monthly cost at about 10,000 signups: Pro is $25/month. A custom domain is a $10/month add-on, so `api.thotha.in` is $35/month. Edge Function invocations included on Pro: 2 million. 10,000 signups sit inside that quota. Free is $0 but pauses after 1 week of inactivity, so it is not suitable for a live waitlist.
-- Data location: choose specific region South Asia (Mumbai) `ap-south-1`. The general APAC option deploys to Singapore, so Mumbai must be selected explicitly. Edge Functions run globally; the project database stays in the chosen region.
-- Reliability: Pro projects are not paused for inactivity. Free projects pause after 1 week.
-- Setup: create a Pro project in Mumbai, add the waitlist table, deploy one Edge Function, set secrets. The current Node/SQLite server does not run on Supabase as-is; the API would be ported to an Edge Function that writes to Postgres.
-- Export: Supabase Table Editor can download CSV, or run SQL in the dashboard. The existing `/api/admin/export.csv` shape can be kept on the function.
-- DNS, after the project exists:
-  - CNAME host `api` → `<project-ref>.supabase.co`
-  - TXT host `_acme-challenge.api` → the value Supabase returns during domain verification
-  - Do not invent `<project-ref>` or the TXT value.
+1. In the Render Dashboard, open the service **Settings > Custom Domains**.
+2. Add `api.thotha.in`.
+3. At GoDaddy DNS, add only this new record:
+   - Type: `CNAME`
+   - Host: `api`
+   - Value: the service's `onrender.com` hostname shown in the Render Dashboard
+4. Return to Render and click **Verify** next to `api.thotha.in`. Render issues the TLS certificate after verification.
+5. If Render shows any extra verification record, add exactly that record. Do not invent a value.
+6. Do not change these existing records:
+   - A `@` for GitHub Pages
+   - CNAME `www` → `kushal260690.github.io`
+   - MX records for Zoho Mail
+   - SPF TXT
+   - Zoho verification TXT
+   - DKIM `zmail._domainkey`
+   - DMARC `_dmarc`
 
-### 3. Render web service + persistent disk
+## Disk, SQLite and backups
 
-- Monthly cost at about 10,000 signups: paid web service `0.5c-512mb` is $7/month. Persistent disk is $0.25/GB-month. A 1 GB disk makes about $7.25/month. The Free web service is $0, spins down after 15 idle minutes, and cannot attach a persistent disk, so SQLite would be lost.
-- Data location: Render regions are Oregon, Ohio, Virginia, Frankfurt and Singapore. There is no India region. Singapore is the closest listed region.
-- Reliability: paid services stay up. Free services sleep and lose local files on restart.
-- Setup: connect the GitHub repo, start `npm start`, mount a disk, set `WAITLIST_DATA_DIR` to the disk path. The current Node server can run here after binding to `0.0.0.0`.
-- Export: the existing admin CSV endpoint, or copy the SQLite file off the disk.
-- DNS: CNAME host `api` → the service's `onrender.com` subdomain shown in the Render dashboard. Do not invent that subdomain.
+The SQLite file must live only on the persistent disk. `render.yaml` sets `WAITLIST_DATA_DIR=/var/data`, and the server refuses to start on Render without that variable.
 
-## Why Supabase Mumbai
+Render's persistent-disk docs say:
 
-India storage is the DPDP preference, and Mumbai is a verified Supabase region. The custom domain can be added with a CNAME at GoDaddy, so Zoho mail records and the GitHub Pages records stay as they are. At 10,000 signups the Pro quotas cover the API. Render is cheaper and can run the current server, but it cannot store the waitlist in India. Grok Build can host an app and a Postgres database, but cost, India storage and the custom-domain DNS values are unverified, and this run cannot publish.
+- Disks and automatic snapshots are encrypted at rest.
+- Render creates a disk snapshot once every 24 hours.
+- Snapshots stay in the same region as the service, here Singapore.
+- Snapshots are available for seven days.
+- A restore replaces the whole disk. Partial restore is not supported.
+- For a custom database on a disk, Render says not to rely on disk restore alone, and to take database-native backups.
 
-## Records that must stay untouched
+Owner step, because seven daily snapshots in Singapore may not be enough:
 
-- A `@` → GitHub Pages addresses already in use
-- CNAME `www` → `kushal260690.github.io`
-- MX, SPF, Zoho verification TXT, `zmail._domainkey`, and `_dmarc`
+1. On a schedule you choose, copy `/var/data/waitlist.sqlite` off Render, for example with Render Shell plus SCP.
+2. Encrypt the copy before it leaves your control, for example with `age` or `gpg`.
+3. Store the encrypted backup somewhere other than this Render disk.
+4. Test a restore before launch.
+
+Do not put the SQLite file in the Git repository.
+
+## Admin export
+
+Export is `GET /api/admin/export.csv` with `Authorization: Bearer <WAITLIST_ADMIN_TOKEN>`.
+
+- The token is compared in constant time.
+- Failed and successful export attempts are rate-limited.
+- There is no endpoint that lists signups in the browser or as JSON.
+- The CSV contains only email, optional first name, adult confirmation, consent flags, notice version and consent time.
+
+## Logging and CERT-In
+
+CERT-In directions expect covered entities to keep ICT logs, including web and access logs, in India for 180 days. The API will run in Singapore, so Render's own log retention is not an India store.
+
+A possible owner path, not set up here:
+
+1. Choose a log provider that can store logs in an India region.
+2. In the Render Dashboard, open **Integrations > Observability > Log Streams**.
+3. Add that provider's TLS syslog or HTTPS endpoint and token.
+4. Confirm the provider's India region and retention of at least 180 days.
+
+This is an owner decision. Provider cost is unknown unless you verify the current price. Do not turn on a log stream until that choice is made.
+
+## Earlier comparison
+
+The earlier host comparison remains background only. The chosen host is Render in Singapore.

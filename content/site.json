@@ -1,6 +1,7 @@
 {
   "noticeVersion": "2027-01-waitlist-draft-1",
   "canonicalOrigin": "https://thotha.in",
+  "smtpEnabled": false,
   "placeholders": {
     "legalName": "[LEGAL NAME OF SENTIO LABS]",
     "principalAddress": "[PRINCIPAL ADDRESS]",
@@ -16,7 +17,7 @@
     "shippingStatement": "[SHIPPING AND SUBSCRIPTION CHARGE STATEMENT]",
     "retention": "[RETENTION END DATE OR EVENT]",
     "serviceProviders": "[SERVICE PROVIDERS OR LINK TO LIST]",
-    "storageLocation": "[STORAGE LOCATION STATEMENT]",
+    "zohoLocation": "United States (to be confirmed)",
     "dpbComplaintLink": "[DATA PROTECTION BOARD COMPLAINT LINK]"
   }
 }

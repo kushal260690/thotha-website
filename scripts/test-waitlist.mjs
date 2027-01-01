@@ -92,17 +92,39 @@ try {
   const token = new URL("http://local" + first.data.unsubscribePath).searchParams.get("token");
   const unsub = await post("/api/unsubscribe", { token });
   assert(unsub.status === 200, "unsubscribe should succeed");
-  const after = db.prepare("SELECT email, unsubscribed_at, first_name FROM signups WHERE id = 1").get();
-  assert(after.unsubscribed_at, "unsubscribe should stamp a time");
-  assert(after.email.startsWith("deleted-"), "unsubscribe should remove the email");
-  assert(after.first_name == null, "unsubscribe should remove the first name");
+  const after = db.prepare("SELECT id FROM signups WHERE email = ?").get("adult@example.com");
+  assert(!after, "unsubscribe should delete the signup row");
+  const suppression = db.prepare("SELECT email_hash FROM suppressions").get();
+  assert(suppression && suppression.email_hash, "unsubscribe should keep only a hashed suppression record");
+  const leftover = db.prepare("SELECT email, first_name FROM signups").all();
+  assert(leftover.length === 0, "no personal data should remain in signups after unsubscribe");
+
+  const denied = await fetch(`http://127.0.0.1:${port}/api/admin/export.csv`);
+  assert(denied.status === 401, "export should reject a missing token");
 
   const exportRes = await fetch(`http://127.0.0.1:${port}/api/admin/export.csv`, {
     headers: { Authorization: "Bearer test-admin-token" }
   });
   assert(exportRes.status === 200, "export should work with admin token");
   const csv = await exportRes.text();
-  assert(!csv.includes("adult@example.com"), "unsubscribed email should not appear in the active export");
+  assert(!csv.includes("adult@example.com"), "unsubscribed email should not appear in the export");
+
+  const preflight = await fetch(`http://127.0.0.1:${port}/api/waitlist`, {
+    method: "OPTIONS",
+    headers: {
+      Origin: "https://thotha.in",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    }
+  });
+  assert(preflight.status === 204, "CORS preflight from thotha.in should succeed");
+  assert(preflight.headers.get("access-control-allow-origin") === "https://thotha.in", "CORS should echo the allowed origin");
+
+  const blocked = await fetch(`http://127.0.0.1:${port}/api/waitlist`, {
+    method: "OPTIONS",
+    headers: { Origin: "https://evil.example" }
+  });
+  assert(blocked.status === 403, "CORS preflight from an unknown origin should fail");
 
   console.log("waitlist tests passed");
 } finally {

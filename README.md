@@ -32,14 +32,14 @@ curl -H "Authorization: Bearer $WAITLIST_ADMIN_TOKEN" \
   http://127.0.0.1:4173/api/admin/export.csv -o thotha-waitlist.csv
 ```
 
-Under-18 attempts are rejected and not stored. Duplicate emails do not create a second row. Unsubscribe deletes the email and first name from the active list.
+Under-18 attempts are rejected and not stored. Duplicate emails do not create a second row. Unsubscribe deletes the signup row and keeps only a hashed suppression record.
 
 Confirmation emails are written to `data/outbox/` until Zoho SMTP credentials are provided.
 
 ## Production notes
 
 - Keep GitHub Pages for the static files unless the owner later chooses a host that can run the API on the same origin.
-- Host the waitlist API separately, then set `apiBase` in `js/config.js` to that origin. See `HOSTING.md` for the host comparison. The recommended host is Supabase Pro in Mumbai.
+- Host the waitlist API on Render in Singapore using `render.yaml`. Then set `apiBase` in `js/config.js` to the onrender.com URL or `https://api.thotha.in`. See `HOSTING.md`. Nothing is deployed from this branch until the owner applies the Blueprint.
 - Any new DNS record must leave the existing MX, SPF, DKIM and DMARC records untouched.
 - Fill every `[PLACEHOLDER]` in `content/site.json` and rebuild before 9 January 2027.
 

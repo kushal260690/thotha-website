@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { mkdirSync, readFileSync, existsSync, writeFileSync, statSync } from "node:fs";
+import { mkdirSync, readFileSync, existsSync, writeFileSync, statSync, readdirSync, unlinkSync } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
@@ -9,6 +9,11 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DATA_DIR = process.env.WAITLIST_DATA_DIR || join(ROOT, "data");
 const DB_PATH = join(DATA_DIR, "waitlist.sqlite");
 const OUTBOX_DIR = join(DATA_DIR, "outbox");
+
+if (process.env.RENDER && !process.env.WAITLIST_DATA_DIR) {
+  console.error("WAITLIST_DATA_DIR must point at the persistent disk on Render.");
+  process.exit(1);
+}
 const PORT = Number(process.env.PORT || 4173);
 // Bind all interfaces so a PaaS host can reach the process. Local runs still
 // work at http://127.0.0.1:PORT. Override with HOST=127.0.0.1 if needed.
@@ -38,9 +43,11 @@ db.exec(`
     consent_marketing INTEGER NOT NULL,
     notice_version TEXT NOT NULL,
     consented_at TEXT NOT NULL,
-    unsubscribe_token_hash TEXT NOT NULL,
-    unsubscribed_at TEXT,
-    created_ip_hash TEXT
+    unsubscribe_token_hash TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS suppressions (
+    email_hash TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL
   );
   CREATE TABLE IF NOT EXISTS rate_limits (
     ip_hash TEXT NOT NULL,
@@ -96,10 +103,17 @@ function corsHeaders(req) {
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization",
+      "Access-Control-Max-Age": "600",
       Vary: "Origin"
     };
   }
   return {};
+}
+
+function originAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  return ALLOWED_ORIGINS.has(origin);
 }
 
 function readBody(req, limit = 8000) {
@@ -129,16 +143,37 @@ function parseBody(req, raw) {
   return Object.fromEntries(params.entries());
 }
 
-function rateLimit(ipHash) {
+function rateLimit(ipHash, limit = 8) {
   const windowStart = Math.floor(Date.now() / 600000);
   const row = db.prepare("SELECT count FROM rate_limits WHERE ip_hash = ? AND window_start = ?").get(ipHash, windowStart);
   if (!row) {
     db.prepare("INSERT INTO rate_limits (ip_hash, window_start, count) VALUES (?, ?, 1)").run(ipHash, windowStart);
     return true;
   }
-  if (row.count >= 8) return false;
+  if (row.count >= limit) return false;
   db.prepare("UPDATE rate_limits SET count = count + 1 WHERE ip_hash = ? AND window_start = ?").run(ipHash, windowStart);
   return true;
+}
+
+function requestIpHash(req) {
+  return hash(clientIp(req) + (process.env.WAITLIST_IP_SALT || "thotha-waitlist"));
+}
+
+function smtpEnabled() {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+}
+
+function deleteOutboxFor(email) {
+  if (!existsSync(OUTBOX_DIR)) return;
+  const needle = `To: ${email}\n`;
+  for (const name of readdirSync(OUTBOX_DIR)) {
+    const file = join(OUTBOX_DIR, name);
+    try {
+      if (readFileSync(file, "utf8").startsWith(needle)) unlinkSync(file);
+    } catch {
+      // Ignore unreadable outbox files.
+    }
+  }
 }
 
 function validEmail(email) {
@@ -177,9 +212,9 @@ If you did not join this waitlist, use the link above or ignore this email.
     text
   });
 
-  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-    // SMTP is optional until the owner provides Zoho credentials.
-    // Local and preview runs keep a copy in data/outbox/.
+  if (smtpEnabled()) {
+    // SMTP stays off until the owner provides Zoho credentials.
+    // Local runs keep a copy on the data disk outbox.
   }
 }
 
@@ -191,7 +226,11 @@ function safeEqual(a, b) {
 }
 
 async function handleWaitlist(req, res) {
-  const ipHash = hash(clientIp(req) + (process.env.WAITLIST_IP_SALT || "thotha-waitlist"));
+  if (!originAllowed(req)) {
+    send(res, 403, { error: "Origin not allowed." });
+    return;
+  }
+  const ipHash = requestIpHash(req);
   if (!rateLimit(ipHash)) {
     send(res, 429, { error: "Please wait a few minutes before trying again." }, corsHeaders(req));
     return;
@@ -239,7 +278,7 @@ async function handleWaitlist(req, res) {
     return;
   }
 
-  const existing = db.prepare("SELECT id, unsubscribed_at FROM signups WHERE email = ?").get(email);
+  const existing = db.prepare("SELECT id FROM signups WHERE email = ?").get(email);
   const token = randomBytes(24).toString("hex");
   const tokenHash = hash(token);
   const now = new Date().toISOString();
@@ -247,7 +286,7 @@ async function handleWaitlist(req, res) {
   const wantsHtml = String(req.headers.accept || "").includes("text/html") &&
     !String(req.headers["content-type"] || "").includes("application/json");
 
-  if (existing && !existing.unsubscribed_at) {
+  if (existing) {
     if (wantsHtml) {
       res.writeHead(303, { Location: "/thanks/" });
       res.end();
@@ -261,22 +300,13 @@ async function handleWaitlist(req, res) {
     return;
   }
 
-  if (existing && existing.unsubscribed_at) {
-    db.prepare(`
-      UPDATE signups
-      SET first_name = ?, age_18 = 1, consent_waitlist = 1, consent_marketing = ?,
-          notice_version = ?, consented_at = ?, unsubscribe_token_hash = ?,
-          unsubscribed_at = NULL, created_ip_hash = ?
-      WHERE email = ?
-    `).run(firstName || null, consentMarketing ? 1 : 0, NOTICE_VERSION, now, tokenHash, ipHash, email);
-  } else {
-    db.prepare(`
-      INSERT INTO signups (
-        email, first_name, age_18, consent_waitlist, consent_marketing,
-        notice_version, consented_at, unsubscribe_token_hash, created_ip_hash
-      ) VALUES (?, ?, 1, 1, ?, ?, ?, ?, ?)
-    `).run(email, firstName || null, consentMarketing ? 1 : 0, NOTICE_VERSION, now, tokenHash, ipHash);
-  }
+  db.prepare("DELETE FROM suppressions WHERE email_hash = ?").run(hash(email));
+  db.prepare(`
+    INSERT INTO signups (
+      email, first_name, age_18, consent_waitlist, consent_marketing,
+      notice_version, consented_at, unsubscribe_token_hash
+    ) VALUES (?, ?, 1, 1, ?, ?, ?, ?)
+  `).run(email, firstName || null, consentMarketing ? 1 : 0, NOTICE_VERSION, now, tokenHash);
 
   await sendConfirmation(email, firstName, token);
 
@@ -294,6 +324,15 @@ async function handleWaitlist(req, res) {
 }
 
 async function handleUnsubscribe(req, res) {
+  if (!originAllowed(req)) {
+    send(res, 403, { error: "Origin not allowed." });
+    return;
+  }
+  if (!rateLimit(requestIpHash(req))) {
+    send(res, 429, { error: "Please wait a few minutes before trying again." }, corsHeaders(req));
+    return;
+  }
+
   let token = "";
   if (req.method === "GET") {
     const url = new URL(req.url, "http://localhost");
@@ -313,19 +352,15 @@ async function handleUnsubscribe(req, res) {
     return;
   }
 
-  const row = db.prepare("SELECT id, unsubscribed_at FROM signups WHERE unsubscribe_token_hash = ?").get(hash(token));
+  const row = db.prepare("SELECT id, email FROM signups WHERE unsubscribe_token_hash = ?").get(hash(token));
   if (!row) {
     send(res, 404, { error: "This unsubscribe link is invalid or has already been used." }, corsHeaders(req));
     return;
   }
 
-  if (!row.unsubscribed_at) {
-    db.prepare(`
-      UPDATE signups
-      SET unsubscribed_at = ?, email = ?, first_name = NULL, consent_waitlist = 0, consent_marketing = 0
-      WHERE id = ?
-    `).run(new Date().toISOString(), `deleted-${row.id}@invalid.local`, row.id);
-  }
+  db.prepare("DELETE FROM signups WHERE id = ?").run(row.id);
+  db.prepare("INSERT OR REPLACE INTO suppressions (email_hash, created_at) VALUES (?, ?)").run(hash(row.email), new Date().toISOString());
+  deleteOutboxFor(row.email);
 
   const wantsHtml = String(req.headers.accept || "").includes("text/html") &&
     !String(req.headers["content-type"] || "").includes("application/json");
@@ -345,6 +380,11 @@ function csvEscape(value) {
 }
 
 function handleExport(req, res) {
+  if (!rateLimit(`export:${requestIpHash(req)}`, 10)) {
+    send(res, 429, { error: "Please wait a few minutes before trying again." }, corsHeaders(req));
+    return;
+  }
+
   const header = String(req.headers.authorization || "");
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   if (!ADMIN_TOKEN || !safeEqual(token, ADMIN_TOKEN)) {
@@ -354,9 +394,8 @@ function handleExport(req, res) {
 
   const rows = db.prepare(`
     SELECT email, first_name, age_18, consent_waitlist, consent_marketing,
-           notice_version, consented_at, unsubscribed_at
+           notice_version, consented_at
     FROM signups
-    WHERE unsubscribed_at IS NULL
     ORDER BY consented_at ASC
   `).all();
 
@@ -367,8 +406,7 @@ function handleExport(req, res) {
     "consent_waitlist",
     "consent_marketing",
     "notice_version",
-    "consented_at",
-    "unsubscribed_at"
+    "consented_at"
   ];
   const csv = [headerRow.join(",")]
     .concat(rows.map((row) => headerRow.map((key) => csvEscape(row[key])).join(",")))
@@ -412,6 +450,10 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://localhost");
 
   if (req.method === "OPTIONS" && url.pathname.startsWith("/api/")) {
+    if (!originAllowed(req)) {
+      send(res, 403, { error: "Origin not allowed." });
+      return;
+    }
     send(res, 204, "", corsHeaders(req));
     return;
   }
