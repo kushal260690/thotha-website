@@ -39,7 +39,7 @@ Confirmation emails are written to `data/outbox/` until Zoho SMTP credentials ar
 ## Production notes
 
 - Keep GitHub Pages for the static files unless the owner later chooses a host that can run the API on the same origin.
-- Host the waitlist API separately, then set `apiBase` in `js/config.js` to that origin.
+- Host the waitlist API separately, then set `apiBase` in `js/config.js` to that origin. See `HOSTING.md` for the host comparison. The recommended host is Supabase Pro in Mumbai.
 - Any new DNS record must leave the existing MX, SPF, DKIM and DMARC records untouched.
 - Fill every `[PLACEHOLDER]` in `content/site.json` and rebuild before 9 January 2027.
 

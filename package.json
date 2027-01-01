@@ -5,7 +5,7 @@
   "description": "THOTHA founding-member waitlist site for thotha.in",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "start": "node server/waitlist-server.mjs",
+    "start": "HOST=${HOST:-0.0.0.0} node server/waitlist-server.mjs",
     "test": "node scripts/test-waitlist.mjs"
   }
 }

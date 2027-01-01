@@ -10,7 +10,9 @@ const DATA_DIR = process.env.WAITLIST_DATA_DIR || join(ROOT, "data");
 const DB_PATH = join(DATA_DIR, "waitlist.sqlite");
 const OUTBOX_DIR = join(DATA_DIR, "outbox");
 const PORT = Number(process.env.PORT || 4173);
-const HOST = process.env.HOST || "127.0.0.1";
+// Bind all interfaces so a PaaS host can reach the process. Local runs still
+// work at http://127.0.0.1:PORT. Override with HOST=127.0.0.1 if needed.
+const HOST = process.env.HOST || "0.0.0.0";
 const ADMIN_TOKEN = process.env.WAITLIST_ADMIN_TOKEN || "";
 const NOTICE_VERSION = "2027-01-waitlist-draft-1";
 const ALLOWED_ORIGINS = new Set(
