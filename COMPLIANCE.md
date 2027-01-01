@@ -17,8 +17,8 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 | Label every product asset on or beside the asset | No product photos, footage or photoreal renders are published. Decorative slots are labelled “Abstract concept art” |
 | No unlabelled footage | No product video is published. IP rule: no product footage even with a prototype label |
 | State demos are edited/AI-generated where applicable | No demo video is published |
-| Approvals pending; no ISI/BIS/WPC logos or “certified” claims | Home waitlist column, FAQ, terms, footer. No approval marks |
-| Designed for families, including children; no child-safety claims | Home “What we can say today”; FAQ. No “safe for kids” language |
+| Approvals pending; no ISI/BIS/WPC logos or “certified” claims | Exact approvals line on the home form area, FAQ, terms, press and footer. No approval marks |
+| Companion for adults and families, ages 14+; no child-directed content. | Age line “Not a toy. Designed for ages 14+.” on the landing page, FAQ, footer and terms |
 | Waitlist addressed to adults; no “kids, sign up” | Age gate and FAQ |
 | No scare copy, stereotypes, or “good parents are already on the list” | Not used |
 | Planned screenless companion; Wi-Fi, Bluetooth, companion app | Home facts and FAQ, phrased as planned |
@@ -29,11 +29,11 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 | First batch planned at 1,000 units, not “only 1,000 spots” | Waitlist section, FAQ, terms |
 | No countdown, hurry, fake counts or invented perks | Not used. Default founding-member paragraph only |
 | Neutral button: “Join the free waitlist” | Form submit button |
-| No confirm-shaming, pre-ticked boxes, bundled consent | Age radios start unselected; both consent boxes start unticked; marketing is optional |
+| No confirm-shaming, pre-ticked boxes, bundled consent | Age checkbox starts unticked; both consent boxes start unticked; marketing is optional |
 | Short privacy notice beside the button | `#waitlist-privacy-notice` on the home form |
 | Separate required waitlist consent and optional marketing consent | Two unticked checkboxes |
 | Adults 18+; under-18 asked not to enter details | Age question appears before email and name |
-| Do not save under-18 entries | Client hides fields; server rejects and stores nothing. Covered by `npm test` |
+| Do not save under-18 entries | Client hides fields; server rejects any post without `age=yes` and `consentWaitlist=yes`, including noscript, and stores nothing. Covered by `npm test` |
 | Collect only email (required) and first name (optional) | Form fields |
 | Grievance officer name and contact | Placeholders on home footer and privacy page. Owner fills by 5 Jan |
 | No ad pixels or retargeting | None included |
@@ -57,6 +57,7 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 - Confirm the Render Singapore and Zoho processor wording, including Zoho location `United States (to be confirmed)`
 - Service providers, storage location, retention
 - Data Protection Board complaint link
+- Complaints escalation on the privacy notice starts “From 13 May 2027, if you are not satisfied…”
 - Zoho SMTP credentials if confirmation email should leave the outbox
 - `WAITLIST_ADMIN_TOKEN`
 - API host, then `js/config.js` `apiBase`

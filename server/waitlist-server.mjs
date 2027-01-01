@@ -184,6 +184,46 @@ function validEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
 }
 
+function wantsHtml(req) {
+  return String(req.headers.accept || "").includes("text/html") &&
+    !String(req.headers["content-type"] || "").includes("application/json");
+}
+
+function publicSiteUrl(path) {
+  const origin = String(process.env.PUBLIC_SITE_ORIGIN || "").replace(/\/$/, "");
+  return origin ? origin + path : path;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function sendWaitlistError(req, res, status, message) {
+  if (wantsHtml(req)) {
+    const html = `<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waitlist not joined — THOTHA</title>
+</head>
+<body>
+  <h1>We haven't added you to the waitlist</h1>
+  <p>${escapeHtml(message)}</p>
+  <p>Nothing was saved.</p>
+  <p><a href="${escapeHtml(publicSiteUrl("/#waitlist"))}">Return to the waitlist form</a></p>
+</body>
+</html>`;
+    send(res, status, html, { ...corsHeaders(req), "Content-Type": "text/html; charset=utf-8" });
+    return;
+  }
+  send(res, status, { error: message, saved: false }, corsHeaders(req));
+}
+
 function writeOutbox(entry) {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const file = join(OUTBOX_DIR, `${stamp}-${hash(entry.to).slice(0, 10)}.txt`);
@@ -231,12 +271,12 @@ function safeEqual(a, b) {
 
 async function handleWaitlist(req, res) {
   if (!originAllowed(req)) {
-    send(res, 403, { error: "Origin not allowed." });
+    sendWaitlistError(req, res, 403, "Origin not allowed.");
     return;
   }
   const ipHash = requestIpHash(req);
   if (!rateLimit(ipHash)) {
-    send(res, 429, { error: "Please wait a few minutes before trying again." }, corsHeaders(req));
+    sendWaitlistError(req, res, 429, "Please wait a few minutes before trying again.");
     return;
   }
 
@@ -244,7 +284,7 @@ async function handleWaitlist(req, res) {
   try {
     data = parseBody(req, await readBody(req));
   } catch {
-    send(res, 400, { error: "Could not read the form." }, corsHeaders(req));
+    sendWaitlistError(req, res, 400, "Could not read the form.");
     return;
   }
 
@@ -255,30 +295,27 @@ async function handleWaitlist(req, res) {
 
   const startedAt = Number(data.startedAt || 0);
   if (startedAt && Date.now() - startedAt < 1200) {
-    send(res, 400, { error: "Please try submitting again." }, corsHeaders(req));
+    sendWaitlistError(req, res, 400, "Please try submitting again.");
     return;
   }
 
-  const age18 = data.age18 === true || data.age18 === "true" || data.age18 === "yes" || data.age_18 === "yes" || data.age === "yes";
-  if (!age18) {
-    send(res, 400, {
-      error: "Only people aged 18 or over can join this waitlist. We haven't added you to the waitlist.",
-      saved: false
-    }, corsHeaders(req));
+  // Noscript form posts send the checkbox values age=yes and consentWaitlist=yes.
+  // Any other value, including a missing field, is rejected and nothing is saved.
+  if (data.age !== "yes") {
+    sendWaitlistError(req, res, 400, "Only people aged 18 or over can join this waitlist. Confirm that you are 18 or older. We haven't added you to the waitlist.");
     return;
   }
 
   const email = String(data.email || "").trim().toLowerCase();
   const firstName = String(data.firstName || data.first_name || "").trim().slice(0, 80);
-  const consentWaitlist = data.consentWaitlist === true || data.consentWaitlist === "true" || data.consentWaitlist === "yes" || data.consentWaitlist === "on" || data.consent_waitlist === "on";
-  const consentMarketing = data.consentMarketing === true || data.consentMarketing === "true" || data.consentMarketing === "yes" || data.consentMarketing === "on" || data.consent_marketing === "on";
+  const consentMarketing = data.consentMarketing === "yes" || data.consentMarketing === true || data.consentMarketing === "true" || data.consentMarketing === "on";
 
-  if (!validEmail(email)) {
-    send(res, 400, { error: "Please enter a valid email address." }, corsHeaders(req));
+  if (data.consentWaitlist !== "yes") {
+    sendWaitlistError(req, res, 400, "Waitlist consent is required. Tick the waitlist consent box to join. We haven't added you to the waitlist.");
     return;
   }
-  if (!consentWaitlist) {
-    send(res, 400, { error: "Waitlist consent is required." }, corsHeaders(req));
+  if (!validEmail(email)) {
+    sendWaitlistError(req, res, 400, "Please enter a valid email address.");
     return;
   }
 
@@ -287,12 +324,9 @@ async function handleWaitlist(req, res) {
   const tokenHash = hash(token);
   const now = new Date().toISOString();
 
-  const wantsHtml = String(req.headers.accept || "").includes("text/html") &&
-    !String(req.headers["content-type"] || "").includes("application/json");
-
   if (existing) {
-    if (wantsHtml) {
-      res.writeHead(303, { Location: "/thanks/" });
+    if (wantsHtml(req)) {
+      res.writeHead(303, { Location: publicSiteUrl("/thanks/") });
       res.end();
       return;
     }
@@ -314,8 +348,8 @@ async function handleWaitlist(req, res) {
 
   await sendConfirmation(email, firstName, token);
 
-  if (wantsHtml) {
-    res.writeHead(303, { Location: `/thanks/?u=${encodeURIComponent(`/unsubscribe/?token=${token}`)}` });
+  if (wantsHtml(req)) {
+    res.writeHead(303, { Location: publicSiteUrl(`/thanks/?u=${encodeURIComponent(`/unsubscribe/?token=${token}`)}`) });
     res.end();
     return;
   }
@@ -366,10 +400,8 @@ async function handleUnsubscribe(req, res) {
   db.prepare("INSERT OR REPLACE INTO suppressions (email_hash, created_at) VALUES (?, ?)").run(hash(row.email), new Date().toISOString());
   deleteOutboxFor(row.email);
 
-  const wantsHtml = String(req.headers.accept || "").includes("text/html") &&
-    !String(req.headers["content-type"] || "").includes("application/json");
-  if (wantsHtml) {
-    res.writeHead(303, { Location: "/unsubscribe/?done=1" });
+  if (wantsHtml(req)) {
+    res.writeHead(303, { Location: publicSiteUrl("/unsubscribe/?done=1") });
     res.end();
     return;
   }

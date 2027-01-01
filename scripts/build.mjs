@@ -3,7 +3,36 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
-const site = JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8"));
+
+function parseJsonc(text) {
+  let out = "";
+  let inString = false;
+  let escape = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      out += ch;
+      if (escape) escape = false;
+      else if (ch === "\\") escape = true;
+      else if (ch === "\"") inString = false;
+      continue;
+    }
+    if (ch === "\"") {
+      inString = true;
+      out += ch;
+      continue;
+    }
+    if (ch === "/" && text[i + 1] === "/") {
+      while (i < text.length && text[i] !== "\n") i += 1;
+      out += "\n";
+      continue;
+    }
+    out += ch;
+  }
+  return JSON.parse(out);
+}
+
+const site = parseJsonc(readFileSync(join(ROOT, "content/site.json"), "utf8"));
 const p = site.placeholders;
 const c = site.copy;
 const origin = site.canonicalOrigin;
@@ -24,6 +53,9 @@ function ph(value) {
 
 const DELIVERY =
   "Estimated delivery: mid-2027. This is an estimate, not a guaranteed date. It depends on completing production and obtaining all required approvals. We'll email waitlist members if it changes.";
+
+// CPCB wording: "is pending" becomes "is in progress" once the CPCB EPR application is filed.
+const APPROVALS = c.approvalsLine;
 
 function priceLine() {
   if (!p.price) {
@@ -97,7 +129,7 @@ function layout({ title, description, path, current, body, extraScripts = [], no
       <div>
         <h2>About this waitlist</h2>
         <p class="age-line">${c.ageLine}</p>
-        <p>This page is for registering interest only. Joining the waitlist is free, with no deposit or payment, and is not an order, pre-order or reservation. THOTHA is in development. Product photos, footage and photoreal renders are not published. Any price is provisional and may change. Estimated delivery: mid-2027. This is an estimate, not a guaranteed date. THOTHA has not yet received WPC radio approval, BIS CRS registration, the BIS ISI mark required for toys, or CPCB e-waste EPR registration. We will offer it for sale and ship it only after obtaining all required approvals. Open conversation is planned to use cloud processing. Nothing on this page limits your rights under Indian law.</p>
+        <p>This page is for registering interest only. Joining the waitlist is free, with no deposit or payment, and is not an order, pre-order or reservation. THOTHA is in development. Product photos, footage and photoreal renders are not published. Any price is provisional and may change. Estimated delivery: mid-2027. This is an estimate, not a guaranteed date. ${APPROVALS} Open conversation is planned to use cloud processing. Nothing on this page limits your rights under Indian law.</p>
         <p>${ph(p.legalName)} | ${ph(p.principalAddress)} | <a href="https://thotha.in">thotha.in</a> | ${ph(p.customerCareEmail)} | <a href="/privacy/">Privacy notice</a> | <a href="/privacy/#grievance">Grievance contact</a></p>
       </div>
       <div>
@@ -134,7 +166,7 @@ const privacyNotice = `
           <p><strong>Who we share it with:</strong> ${shareWithText()}</p>
           <p><strong>How long we keep it:</strong> Until you withdraw, or until ${ph(p.retention)}, whichever comes first, unless we must keep some information by law.</p>
           <p><strong>Your choices:</strong> You can withdraw consent at any time using the <a href="/unsubscribe/">unsubscribe page</a>, the unsubscribe link in any of our emails, or by emailing ${ph(p.grievanceEmail)}. We will then delete your waitlist entry. We keep only a hashed record of the email address so the unsubscribe can be honoured. Through the <a href="/privacy/">privacy notice</a> or the same email, you can also ask to access, correct or delete your information, nominate someone to exercise your rights in case of death or incapacity, or make a complaint. Privacy and grievance contact: ${ph(p.grievanceName)}, ${ph(p.grievanceEmail)}.</p>
-          <p><strong>Complaints:</strong> Please contact our grievance contact first. If you are not satisfied with our response, you can complain to the Data Protection Board of India through ${ph(p.dpbComplaintLink)}.</p>
+          <p><strong>Complaints:</strong> Please contact our grievance contact first. ${c.complaintsEscalation} ${ph(p.dpbComplaintLink)}.</p>
           <p><strong>More information and languages:</strong> Read our <a href="/privacy/">full privacy notice</a>. This notice and the consent options are available in English. Hindi and other Eighth Schedule languages can be added later; until then, email ${ph(p.grievanceEmail)} to request another listed language.</p>
           <p>Please don't enter anyone else's name, email address or other details.</p>
         </div>`;
@@ -146,10 +178,10 @@ const waitlistForm = `
             <h2>Join the free waitlist</h2>
             <p>Joining is free. There is no deposit, no payment and no obligation to buy. Joining registers interest and brings email updates. It does not reserve or guarantee a unit.</p>
             <p>THOTHA is in development. THOTHA is not yet available to buy.</p>
-            <p><strong>Approvals pending:</strong> THOTHA has not yet received WPC radio approval, BIS CRS registration, the BIS ISI mark required for toys, or CPCB e-waste EPR registration. We will offer THOTHA for sale and ship it only after obtaining all approvals and registrations required in India.</p>
+            <p>${APPROVALS}</p>
             <p><strong>Founding-member waitlist:</strong> It's free to join, with no deposit and no obligation to buy. We'll email you about THOTHA's progress and let you know when it becomes available. We plan to make 1,000 units in the first batch. Joining the waitlist does not reserve a unit or guarantee a price, discount or delivery date.</p>
           </div>
-          <form class="form-card" id="waitlist-form" action="/api/waitlist" method="post" novalidate>
+          <form class="form-card" id="waitlist-form" action="${site.waitlistFormAction || "/api/waitlist"}" method="post" novalidate>
             <fieldset class="field">
               <legend>${c.ageConfirm}</legend>
               <label class="choice"><input type="checkbox" name="age" id="age-confirm" value="yes"> ${c.ageConfirm}</label>
@@ -280,7 +312,7 @@ write(
         </details>
         <details>
           <summary>Has THOTHA received Indian product approvals?</summary>
-          <p><strong>Approvals pending:</strong> THOTHA has not yet received WPC radio approval, BIS CRS registration, the BIS ISI mark required for toys, or CPCB e-waste EPR registration. We will offer THOTHA for sale and ship it only after obtaining all approvals and registrations required in India.</p>
+          <p>${APPROVALS}</p>
         </details>
         <details>
           <summary>Does it have a screen?</summary>
@@ -360,7 +392,7 @@ write(
         <strong>Designation:</strong> ${ph(p.grievanceDesignation)}<br>
         <strong>Email:</strong> ${ph(p.grievanceEmail)}<br>
         <strong>Phone:</strong> ${ph(p.grievancePhone)}</p>
-        <p>Please contact our grievance contact first. If you are not satisfied with our response, you can complain to the Data Protection Board of India through ${ph(p.dpbComplaintLink)}.</p>
+        <p>Please contact our grievance contact first. ${c.complaintsEscalation} ${ph(p.dpbComplaintLink)}.</p>
         <p>This notice and the consent options are available in English. Hindi can be added later.</p>
       </div>
     </section>`
@@ -389,7 +421,7 @@ write(
         <h2>Product status</h2>
         <p>THOTHA is in development and is not yet available to buy. Product photos, footage and photoreal renders are not published. ${priceLine()} ${DELIVERY}</p>
         <h2>Approvals</h2>
-        <p>THOTHA has not yet received WPC radio approval, BIS CRS registration, the BIS ISI mark required for toys, or CPCB e-waste EPR registration. We will offer THOTHA for sale and ship it only after obtaining all approvals and registrations required in India.</p>
+        <p>${APPROVALS}</p>
         <h2>Founding batch</h2>
         <p>We plan to make 1,000 units in the first batch. That is a production plan, not a limit on waitlist signups. Founding-list members will receive updates and be told when THOTHA becomes available. No other founding perks are published.</p>
         <h2>Leaving the waitlist</h2>
@@ -405,7 +437,7 @@ write(
   "press/index.html",
   layout({
     title: "Press kit — THOTHA",
-    description: "Press boilerplate and placeholder assets for THOTHA, a companion and smart home device for adults and families, ages 14+.",
+    description: c.pressDescription,
     path: "/press/",
     current: "/press/",
     body: `
@@ -424,7 +456,7 @@ write(
             <li>Free waitlist; no deposit, payment or reservation</li>
             <li>${priceLine()}</li>
             <li>${DELIVERY}</li>
-            <li>Approvals pending: WPC radio approval, BIS CRS registration, the BIS ISI mark required for toys, and CPCB e-waste EPR registration</li>
+            <li>${APPROVALS}</li>
             <li>Open conversation is planned to use cloud processing</li>
           </ul>
           <h2>Press contact</h2>

@@ -23,6 +23,7 @@ Public nameservers for `thotha.in` are GoDaddy (`ns27.domaincontrol.com`, `ns28.
     - `https://<service-name>.onrender.com`, or
     - `https://api.thotha.in` after the custom domain works
 11. Rebuild or commit the config change so GitHub Pages serves the new `apiBase`. GitHub Pages itself is unchanged.
+12. For visitors without JavaScript, set `waitlistFormAction` in `content/site.json` to the same API origin plus `/api/waitlist`, then rebuild. Leave it as `/api/waitlist` for a local same-origin run.
 
 ## DNS at GoDaddy
 

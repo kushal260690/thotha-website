@@ -31,6 +31,7 @@
 
   ageConfirm.addEventListener("change", syncAge);
   syncAge();
+  if (config.apiBase) form.action = api("/api/waitlist");
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -62,9 +63,9 @@
     var payload = {
       email: email,
       firstName: firstName,
-      age18: true,
-      consentWaitlist: true,
-      consentMarketing: consentMarketing,
+      age: "yes",
+      consentWaitlist: "yes",
+      consentMarketing: consentMarketing ? "yes" : "no",
       noticeVersion: config.noticeVersion,
       company: form.company.value,
       startedAt: startedAt

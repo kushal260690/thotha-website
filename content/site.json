@@ -2,22 +2,35 @@
   "noticeVersion": "2027-01-waitlist-draft-1",
   "canonicalOrigin": "https://thotha.in",
   "smtpEnabled": false,
+  "waitlistFormAction": "/api/waitlist",
   "copy": {
-    "ageLine": "Not a toy. For ages 14+.",
-    "productSummary": "THOTHA is a companion and smart home device for adults and families, for ages 14 and over. It is a companion device for Indian homes.",
+    "ageLine": "Not a toy. Designed for ages 14+.",
+    "approvalsLine": "Approvals pending: THOTHA has not yet received WPC radio approval or the BIS registrations required for the device, its charger and its battery, and CPCB e-waste registration is pending. We will offer THOTHA for sale and ship it only after obtaining all approvals and registrations required in India.",
+    "productSummary": "THOTHA is a companion device for adults and families, for ages 14 and over. It is a companion device for Indian homes.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is a companion and smart home device for adults and families, for ages 14 and over. It is a companion device for Indian homes."
     "heroTitle": "Meet THOTHA, a screenless robotic scarlet macaw.",
-    "heroOpening": "THOTHA is a screenless robotic AI voice companion and smart home device that Sentio Labs is developing for adults and families in Indian homes. Join our free founding-member waitlist for updates. THOTHA is not yet available to buy.",
-    "metaDescription": "THOTHA is a companion and smart home device for adults and families, ages 14+. Not a toy. Join the free waitlist. Not available to buy.",
-    "whatWeCanSay": "THOTHA is planned as a screenless AI voice companion and smart home device that connects over Wi-Fi and Bluetooth and works with a companion app. It is for adults and families, ages 14+.",
-    "faqWhat": "THOTHA is a screenless robotic scarlet macaw. It is planned as a companion and smart home device for adults and families in Indian homes, for ages 14 and over.",
+    "heroOpening": "THOTHA is a screenless robotic AI voice companion being developed as a companion device for adults and families in Indian homes. Join our free founding-member waitlist for updates. THOTHA is not yet available to buy.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is a screenless robotic AI voice companion and smart home device that Sentio Labs is developing for adults and families in Indian homes. Join our free founding-member waitlist for updates. THOTHA is not yet available to buy."
+    "metaDescription": "THOTHA is a companion device for adults and families, ages 14+. Not a toy. Join the free waitlist. Not available to buy.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is a companion and smart home device for adults and families, ages 14+. Not a toy. Join the free waitlist. Not available to buy."
+    "whatWeCanSay": "THOTHA is planned as a screenless AI voice companion device that connects over Wi-Fi and Bluetooth and works with a companion app. It is for adults and families, ages 14+.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is planned as a screenless AI voice companion and smart home device that connects over Wi-Fi and Bluetooth and works with a companion app. It is for adults and families, ages 14+."
+    "faqWhat": "THOTHA is a screenless robotic scarlet macaw. It is planned as a companion device for adults and families in Indian homes, for ages 14 and over.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is a screenless robotic scarlet macaw. It is planned as a companion and smart home device for adults and families in Indian homes, for ages 14 and over."
     "faqToyQuestion": "Is THOTHA a toy?",
-    "faqToyAnswer": "No. Not a toy. For ages 14+. THOTHA is a companion and smart home device for adults and families.",
+    "faqToyAnswer": "No. Not a toy. Designed for ages 14+. THOTHA is a companion device for adults and families.",
+    // Smart-home alternative, use only after the owner confirms V1: "No. Not a toy. Designed for ages 14+. THOTHA is a companion and smart home device for adults and families."
     "faqSignup": "The waitlist signup is for people aged 18 or over. Confirm that you are 18 or older before entering any details.",
     "ageConfirm": "I confirm I am 18 or older",
     "ageHint": "Only people aged 18 or over can join this waitlist. Please do not enter any personal details unless you can confirm this.",
     "ageRequired": "Please confirm that you are 18 or older before continuing.",
-    "pressBoilerplate": "THOTHA is a screenless robotic scarlet macaw by Sentio Labs. It is a companion and smart home device for adults and families in Indian homes, for ages 14 and over. Not a toy. Sentio Labs is opening a free founding-member waitlist. The planned first production run is 1,000 units. THOTHA is not yet available to buy.",
-    "termsSuitability": "THOTHA is a companion and smart home device for adults and families. Not a toy. For ages 14+. The waitlist signup is for people aged 18 or over."
+    "pressDescription": "Press boilerplate and placeholder assets for THOTHA, a companion device for adults and families, ages 14+.",
+    // Smart-home alternative, use only after the owner confirms V1: "Press boilerplate and placeholder assets for THOTHA, a companion and smart home device for adults and families, ages 14+."
+    "pressBoilerplate": "THOTHA is a screenless robotic scarlet macaw by Sentio Labs. It is a companion device for adults and families in Indian homes, for ages 14 and over. Not a toy. Designed for ages 14+. Sentio Labs is opening a free founding-member waitlist. The planned first production run is 1,000 units. THOTHA is not yet available to buy.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is a screenless robotic scarlet macaw by Sentio Labs. It is a companion and smart home device for adults and families in Indian homes, for ages 14 and over. Not a toy. Designed for ages 14+. Sentio Labs is opening a free founding-member waitlist. The planned first production run is 1,000 units. THOTHA is not yet available to buy."
+    "termsSuitability": "THOTHA is a companion device for adults and families. Not a toy. Designed for ages 14+. The waitlist signup is for people aged 18 or over.",
+    // Smart-home alternative, use only after the owner confirms V1: "THOTHA is a companion and smart home device for adults and families. Not a toy. Designed for ages 14+. The waitlist signup is for people aged 18 or over."
+    "complaintsEscalation": "From 13 May 2027, if you are not satisfied with our response, you can complain to the Data Protection Board of India through"
   },
   "placeholders": {
     "legalName": "[LEGAL NAME OF SENTIO LABS]",
