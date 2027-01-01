@@ -1,0 +1,11 @@
+{
+  "name": "thotha-website",
+  "private": true,
+  "type": "module",
+  "description": "THOTHA founding-member waitlist site for thotha.in",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/waitlist-server.mjs",
+    "test": "node scripts/test-waitlist.mjs"
+  }
+}

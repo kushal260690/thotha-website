@@ -1,0 +1,18 @@
+{
+  "locale": "en-IN",
+  "skip": "Skip to content",
+  "nav": {
+    "home": "Home",
+    "faq": "FAQ",
+    "press": "Press",
+    "privacy": "Privacy",
+    "terms": "Waitlist terms",
+    "join": "Join the free waitlist"
+  },
+  "hero": {
+    "eyebrow": "Free founding-member waitlist",
+    "title": "Meet THOTHA, a screenless robotic scarlet macaw.",
+    "opening": "THOTHA is a screenless robotic AI voice companion that Sentio Labs is developing for families. Join our free founding-member waitlist for updates. THOTHA is not yet available to buy.",
+    "status": "THOTHA is in development. The final design and features may differ from anything shown here."
+  }
+}

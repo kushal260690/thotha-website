@@ -1,0 +1,22 @@
+{
+  "noticeVersion": "2027-01-waitlist-draft-1",
+  "canonicalOrigin": "https://thotha.in",
+  "placeholders": {
+    "legalName": "[LEGAL NAME OF SENTIO LABS]",
+    "principalAddress": "[PRINCIPAL ADDRESS]",
+    "grievanceName": "[GRIEVANCE CONTACT NAME]",
+    "grievanceDesignation": "[DESIGNATION]",
+    "grievanceEmail": "[GRIEVANCE CONTACT EMAIL]",
+    "grievancePhone": "[GRIEVANCE CONTACT PHONE]",
+    "customerCareEmail": "[CUSTOMER CARE EMAIL]",
+    "customerCarePhone": "[CUSTOMER CARE PHONE]",
+    "pressEmail": "[PRESS CONTACT EMAIL]",
+    "price": null,
+    "priceGstInclusive": true,
+    "shippingStatement": "[SHIPPING AND SUBSCRIPTION CHARGE STATEMENT]",
+    "retention": "[RETENTION END DATE OR EVENT]",
+    "serviceProviders": "[SERVICE PROVIDERS OR LINK TO LIST]",
+    "storageLocation": "[STORAGE LOCATION STATEMENT]",
+    "dpbComplaintLink": "[DATA PROTECTION BOARD COMPLAINT LINK]"
+  }
+}
