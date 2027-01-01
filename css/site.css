@@ -42,7 +42,8 @@ a:hover { color: var(--color-link-hover); }
 }
 
 .site-header {
-  border-bottom: 3px solid var(--color-scarlet);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--color-crest-red), var(--color-crest-orange), var(--color-crest-yellow)) 1;
   background: var(--color-bg-elevated);
 }
 
@@ -130,8 +131,8 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   margin: 0 0 var(--space-4);
   padding: 0.45rem 0.8rem;
   border-radius: var(--radius-pill);
-  background: var(--color-gold);
-  color: var(--color-gold-ink);
+  background: var(--color-champagne);
+  color: var(--color-champagne-ink);
   font-weight: 700;
 }
 
@@ -154,8 +155,8 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
 .asset-label {
   margin: 0;
   border-radius: 0;
-  background: var(--color-gold);
-  color: var(--color-gold-ink);
+  background: var(--color-champagne);
+  color: var(--color-champagne-ink);
   font-size: var(--text-sm);
   font-weight: 700;
 }
@@ -168,7 +169,7 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   padding: var(--space-6);
   text-align: center;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-blue) 10%, var(--color-bg-tint)), var(--color-bg-tint));
+    linear-gradient(180deg, color-mix(in srgb, var(--color-champagne) 28%, var(--color-bg-tint)), var(--color-bg-tint));
   color: var(--color-ink-muted);
 }
 
@@ -188,9 +189,9 @@ h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
   margin: 0 0.2rem;
 }
 
-.asset-orb-scarlet { background: var(--color-scarlet); }
-.asset-orb-gold { background: var(--color-gold); }
-.asset-orb-blue { background: var(--color-blue); }
+.asset-orb-peach { background: var(--color-bg-tint); border: 1px solid var(--color-line); }
+.asset-orb-champagne { background: var(--color-champagne); }
+.asset-orb-crest { background: var(--color-crest-orange); }
 
 .asset figcaption {
   padding: var(--space-3) var(--space-4) var(--space-4);
@@ -237,13 +238,13 @@ input[type="submit"]:hover { background: var(--color-accent-hover); color: var(-
 
 .btn-secondary {
   background: transparent;
-  color: var(--color-blue);
-  border: 1px solid var(--color-blue);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
 }
 
 .btn-secondary:hover {
-  background: var(--color-blue);
-  color: var(--color-accent-ink);
+  background: var(--color-ink);
+  color: var(--color-bg-elevated);
 }
 
 .actions {

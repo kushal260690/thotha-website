@@ -1,32 +1,32 @@
 /* THOTHA design tokens — PLACEHOLDER identity.
    The Brand Lead owns the final palette. Swap values in this file only.
-   Current placeholder: scarlet, golden yellow, deep blue, warm neutrals.
+   Current placeholder: warm cream and soft peach base, sunset crest accents
+   used sparingly, dark charcoal text, and champagne-gold accent.
    Keep text and control contrast at AA or better after any swap. */
 
 :root {
   --color-bg: #f6f0e6;
-  --color-bg-elevated: #fffaf4;
-  --color-bg-tint: #efe4d2;
-  --color-ink: #1b2433;
-  --color-ink-muted: #3f4a5c;
-  --color-line: #ddd2c2;
-  --color-scarlet: #9e1b16;
-  --color-scarlet-hover: #7e1512;
-  --color-gold: #e0b423;
-  --color-gold-ink: #1b2433;
-  --color-blue: #163a6b;
-  --color-blue-hover: #102c52;
-  --color-accent: #9e1b16;
-  --color-accent-hover: #7e1512;
-  --color-accent-ink: #fffaf4;
-  --color-link: #163a6b;
-  --color-link-hover: #9e1b16;
-  --color-ok: #163a6b;
-  --color-ok-bg: #e4ebf5;
-  --color-warn: #6a3d08;
-  --color-warn-bg: #f8ead0;
-  --color-focus: #163a6b;
-  --color-danger: #9e1b16;
+  --color-bg-elevated: #fffaf5;
+  --color-bg-tint: #f3e0d4;
+  --color-ink: #2c2a28;
+  --color-ink-muted: #4a453f;
+  --color-line: #e2d3c4;
+  --color-crest-red: #8f2d1f;
+  --color-crest-orange: #c45c26;
+  --color-crest-yellow: #e0b15a;
+  --color-champagne: #e4d2a8;
+  --color-champagne-ink: #2c2a28;
+  --color-accent: #2c2a28;
+  --color-accent-hover: #1c1a18;
+  --color-accent-ink: #fffaf5;
+  --color-link: #8f2d1f;
+  --color-link-hover: #6e2218;
+  --color-ok: #2c2a28;
+  --color-ok-bg: #efe4d6;
+  --color-warn: #6a3b12;
+  --color-warn-bg: #f8ead8;
+  --color-focus: #8f2d1f;
+  --color-danger: #8f2d1f;
 
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
   --font-body: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, sans-serif;
@@ -51,7 +51,7 @@
   --radius-md: 14px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 10px 30px rgba(27, 36, 51, 0.08);
+  --shadow-soft: 0 10px 30px rgba(44, 42, 40, 0.08);
   --max-width: 68rem;
   --content-width: 42rem;
   --tap: 44px;
@@ -59,29 +59,28 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #121820;
-    --color-bg-elevated: #1a2230;
-    --color-bg-tint: #222c3c;
-    --color-ink: #f4efe6;
-    --color-ink-muted: #c9d0dc;
-    --color-line: #334056;
-    --color-scarlet: #ff8a7a;
-    --color-scarlet-hover: #ffb0a4;
-    --color-gold: #e0b423;
-    --color-gold-ink: #1b2433;
-    --color-blue: #9ec0ef;
-    --color-blue-hover: #c5d8f6;
-    --color-accent: #ff8a7a;
-    --color-accent-hover: #ffb0a4;
-    --color-accent-ink: #1b1210;
-    --color-link: #9ec0ef;
-    --color-link-hover: #ff8a7a;
-    --color-ok: #9ec0ef;
-    --color-ok-bg: #1a2a40;
+    --color-bg: #1c1a18;
+    --color-bg-elevated: #262320;
+    --color-bg-tint: #322820;
+    --color-ink: #f6f0e6;
+    --color-ink-muted: #d8cfc4;
+    --color-line: #4a4038;
+    --color-crest-red: #f0a090;
+    --color-crest-orange: #e8a06a;
+    --color-crest-yellow: #e0b15a;
+    --color-champagne: #e4d2a8;
+    --color-champagne-ink: #1c1a18;
+    --color-accent: #e4d2a8;
+    --color-accent-hover: #f0e2c0;
+    --color-accent-ink: #1c1a18;
+    --color-link: #e4d2a8;
+    --color-link-hover: #f0a090;
+    --color-ok: #f6f0e6;
+    --color-ok-bg: #322820;
     --color-warn: #f0c089;
     --color-warn-bg: #3a2a18;
-    --color-focus: #9ec0ef;
-    --color-danger: #ff8a7a;
+    --color-focus: #e4d2a8;
+    --color-danger: #f0a090;
     --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
   }
 }

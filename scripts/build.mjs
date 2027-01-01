@@ -242,13 +242,13 @@ write(
             <a class="btn btn-secondary" href="/faq/">Read the FAQ</a>
           </div>
         </div>
-        <!-- Asset slot waits on IP clearance. Do not add PCB, electronics, internal mechanisms, photoreal renders, photos, product footage, or the final macaw exterior. Allowed later: logo, simple stylized silhouette, abstract concept art. -->
+        <!-- Asset slot waits on IP clearance. Do not add PCB, electronics, internal mechanisms, photoreal renders, photos, product footage, product illustrations, or the final product exterior. Allowed later: logo, simple stylized silhouette, abstract concept art. -->
         <figure class="asset">
           <p class="asset-label">Abstract concept art</p>
           <div class="asset-slot" role="img" aria-label="Decorative abstract placeholder. No product image is published.">
-            <span class="asset-orb asset-orb-scarlet" aria-hidden="true"></span>
-            <span class="asset-orb asset-orb-gold" aria-hidden="true"></span>
-            <span class="asset-orb asset-orb-blue" aria-hidden="true"></span>
+            <span class="asset-orb asset-orb-peach" aria-hidden="true"></span>
+            <span class="asset-orb asset-orb-champagne" aria-hidden="true"></span>
+            <span class="asset-orb asset-orb-crest" aria-hidden="true"></span>
             <strong>Image slot</strong>
             <p>Decorative placeholder only. Product photos, footage and photoreal renders are not published.</p>
           </div>
@@ -315,12 +315,8 @@ write(
           <p>${APPROVALS}</p>
         </details>
         <details>
-          <summary>Does it have a screen?</summary>
-          <p>THOTHA is planned as a screenless AI voice companion.</p>
-        </details>
-        <details>
-          <summary>How will it connect?</summary>
-          <p>THOTHA is planned to connect over Wi-Fi and Bluetooth and work with a companion app.</p>
+          <summary>What design and features are confirmed?</summary>
+          <p>THOTHA is in development. Design and feature details will be published when they are confirmed.</p>
         </details>
         <details>
           <summary>Where is conversation processed?</summary>
@@ -355,7 +351,7 @@ write(
       <div class="wrap prose">
         <p class="draft-banner"><strong>DRAFT.</strong> This privacy notice still needs final text, the legal entity details, grievance officer contacts, vendor list, storage location and retention period. The owner fills these in before launch. Do not treat this draft as the published notice.</p>
         <h1>Waitlist privacy notice</h1>
-        <p>This notice covers the free THOTHA waitlist on thotha.in. Joining the waitlist collects no voice data and does not cover future use of THOTHA or a companion app.</p>
+        <p>This notice covers the free THOTHA waitlist on thotha.in. Joining the waitlist collects no voice data and does not cover future use of THOTHA.</p>
         <h2>Who we are</h2>
         <p>${ph(p.legalName)}, ${ph(p.principalAddress)}, collects and retains waitlist information.</p>
         <h2>What we collect</h2>
@@ -445,7 +441,7 @@ write(
       <div class="wrap split">
         <div class="prose">
           <h1>Press kit</h1>
-          <p>THOTHA is in development and is not yet available to buy. Do not publish PCB images, electronics, internal mechanisms, photoreal renders, photos, product footage, or the final macaw exterior. Do not describe THOTHA as certified, in stock, or available to order.</p>
+          <p>THOTHA is in development and is not yet available to buy. Do not publish PCB images, electronics, internal mechanisms, photoreal renders, photos, product footage, product illustrations, or the final product exterior. Do not describe unconfirmed design or hardware features. Do not describe THOTHA as certified, in stock, or available to order.</p>
           <h2>Boilerplate</h2>
           <p>${c.pressBoilerplate}</p>
           <p class="age-line">${c.ageLine}</p>
@@ -464,13 +460,13 @@ write(
           <p>Please do not use ISI, BIS or WPC logos, and do not describe concept art as finished-product photography.</p>
         </div>
         <div>
-          <!-- Asset slot waits on IP clearance. Do not add PCB, electronics, internal mechanisms, photoreal renders, photos, product footage, or the final macaw exterior. Allowed later: logo, simple stylized silhouette, abstract concept art. -->
+          <!-- Asset slot waits on IP clearance. Do not add PCB, electronics, internal mechanisms, photoreal renders, photos, product footage, product illustrations, or the final product exterior. Allowed later: logo, simple stylized silhouette, abstract concept art. -->
           <figure class="asset">
             <p class="asset-label">Abstract concept art</p>
             <div class="asset-slot" role="img" aria-label="Decorative abstract placeholder. No product image is published.">
-              <span class="asset-orb asset-orb-scarlet" aria-hidden="true"></span>
-              <span class="asset-orb asset-orb-gold" aria-hidden="true"></span>
-              <span class="asset-orb asset-orb-blue" aria-hidden="true"></span>
+              <span class="asset-orb asset-orb-peach" aria-hidden="true"></span>
+              <span class="asset-orb asset-orb-champagne" aria-hidden="true"></span>
+              <span class="asset-orb asset-orb-crest" aria-hidden="true"></span>
               <strong>Image slot</strong>
               <p>Decorative placeholder only. Product photos, footage and photoreal renders are not published.</p>
             </div>
@@ -578,7 +574,7 @@ writeFileSync(
 
 writeFileSync(
   join(ROOT, "assets/favicon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THOTHA"><rect width="64" height="64" rx="14" fill="#9e1b16"/><rect x="8" y="8" width="48" height="6" rx="3" fill="#e0b423"/><text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#fffaf4">T</text></svg>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THOTHA"><rect width="64" height="64" rx="14" fill="#2c2a28"/><rect x="8" y="8" width="48" height="6" rx="3" fill="#c4a46a"/><text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#f6f0e6">T</text></svg>
 `
 );
 

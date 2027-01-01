@@ -21,7 +21,7 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 | Companion for adults and families, ages 14+; no child-directed content. | Age line “Not a toy. Designed for ages 14+.” on the landing page, FAQ, footer and terms |
 | Waitlist addressed to adults; no “kids, sign up” | Age gate and FAQ |
 | No scare copy, stereotypes, or “good parents are already on the list” | Not used |
-| Planned screenless companion; Wi-Fi, Bluetooth, companion app | Home facts and FAQ, phrased as planned |
+| No unconfirmed design or hardware features | Public copy does not describe a screen, radio, app, camera, charging, magnets, lights, crest controls or similar unconfirmed details |
 | Open conversation planned to use cloud processing | Home facts, FAQ, privacy, footer |
 | No “100% private”, on-device-only, never records, offline, no camera, hardware mute | Those claims are not made. Camera and compute stay unstated |
 | AI answers may be inaccurate | Home facts and FAQ |
@@ -41,8 +41,8 @@ Binding source: Compliance Lead guidance, 2 January 2027. Brief copy is used onl
 | Log time, notice version and checkbox choices | `signups` table: `consented_at`, `notice_version`, `consent_waitlist`, `consent_marketing` |
 | Unsubscribe / withdrawal as easy as signup | `/unsubscribe/`, confirmation page, confirmation email outbox |
 | Privacy notice and terms marked DRAFT where final text is still needed | `/privacy/` and `/terms/` banners |
-| Always “parrot”, never “cockatoo” | Copy uses “robotic scarlet macaw” or “AI parrot”. Previous coming-soon “cockatoo” line is gone |
-| IP rule until filings: no PCB, electronics, internals, final macaw exterior, photoreal renders, photos or product footage | Home and press slots are decorative only, with a code comment that they wait on IP clearance. Logo is a wordmark, not a product drawing |
+| Bird identity is a cockatoo | Copy uses “robotic cockatoo” where it names the bird |
+| IP rule until filings: no PCB, electronics, internals, final product exterior, photoreal renders, photos, product footage, or unconfirmed design features | Home and press slots are decorative only, with a code comment that they wait on IP clearance. Logo is a wordmark, not a product drawing |
 | `lang="en-IN"`, canonical thotha.in, titles, descriptions, OG/Twitter, sitemap, robots | Layout in `scripts/build.mjs`, `sitemap.xml`, `robots.txt` |
 | Copy structured for later Hindi | `content/en-IN.json`, `content/site.json`, rebuild from `scripts/build.mjs` |
 
